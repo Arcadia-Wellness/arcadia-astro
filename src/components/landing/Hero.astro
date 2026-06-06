@@ -1,0 +1,41 @@
+---
+// Assets
+import { Image } from "astro:assets";
+import HeroImage from "@/images/assets/hero.png";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+---
+
+<section>
+  <Wrapper variant="standard" class="pt-62 pb-12">
+    <div
+      class="flex flex-col lg:flex-row justify-between lg:items-end gap-y-12"
+    >
+      <Text
+        tag="h1"
+        variant="display2XL"
+        class="text-base-900 uppercase tracking-tighter leading-none font-display"
+      >
+        Rosewood, Ohio
+      </Text>
+      <Text tag="p" variant="textXS" class="text-black font-medium uppercase">
+        Est. 2024
+      </Text>
+      <div>
+        <Text tag="p" variant="textXS" class="text-black font-medium uppercase">
+          Services
+        </Text>
+        <Text tag="p" variant="textXS" class="text-base-500 mt-1">
+          Renovation <br /> Design <br /> New Construction
+        </Text>
+      </div>
+    </div>
+    <Image
+      src={HeroImage}
+      alt="Rosewood Home Improvement"
+      class="w-full h-[calc(100dvh-33rem)] lg:h-[calc(100dvh-24rem)] object-cover grayscale hover:grayscale-0 transition-all duration-500 ease-in-out mt-8"
+    />
+  </Wrapper>
+</section>

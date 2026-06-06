@@ -1,0 +1,94 @@
+---
+import Logo from "@/components/assets/Logo.astro";
+import BigLogo from "@/components/assets/BigLogo.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Content
+import { getCollection } from "astro:content";
+const experiences = await getCollection("experiences");
+const footerLinks = [
+  {
+    title: "Experiences",
+    links: experiences.slice(0, 5).map((exp) => ({
+      label: exp.data.title,
+      href: `/experiences/${exp.id}`,
+    })),
+  },
+  {
+    title: "Arcadia",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Your Journey", href: "/process" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Journal", href: "/journal" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      { label: "WeChat", href: "#" },
+      { label: "Instagram", href: "#" },
+      { label: "Xiaohongshu", href: "#" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Language",
+    links: [
+      { label: "English", href: "/" },
+      { label: "中文", href: "/zh" },
+    ],
+  },
+];
+---
+
+<footer>
+  <Wrapper variant="standard" class="py-12">
+    <div class="overflow-hidden border-t border-base-100 pt-12">
+      <div class="grid grid-cols-1 gap-y-24 lg:grid-cols-4">
+        <a href="/" aria-label="Home" class="focus:outline-none">
+          <Logo class="h-8 text-base-900" />
+        </a>
+        <div
+          class="grid grid-cols-1: sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-12 gap-y-12 lg:max-w-xl lg:col-span-3 lg:ml-auto"
+        >
+          {
+            footerLinks.map((section) => (
+              <div>
+                <Text
+                  tag="h3"
+                  variant="textXS"
+                  class="text-base-900 uppercase font-medium"
+                >
+                  {section.title}
+                </Text>
+                <ul class="flex flex-col gap-1 lg:gap-2 mt-4">
+                  {section.links.map((link) => (
+                    <li>
+                      <a
+                        href={link.href}
+                        class="text-base-600  hover:text-base-500 transition-colors duration-300 text-xs  line-clamp-1 block"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <BigLogo class="text-base-900 shadow mt-24" />
+    </div>
+    <Text
+      tag="span"
+      variant="textXS"
+      class="text-base-600 mt-4 flex justify-end"
+    >
+      © {new Date().getFullYear()} Arcadia 沐然旅修. All rights reserved.
+    </Text>
+  </Wrapper>
+</footer>

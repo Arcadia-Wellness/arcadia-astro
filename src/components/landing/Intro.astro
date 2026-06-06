@@ -1,0 +1,116 @@
+---
+import { Image } from "astro:assets";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+// Images
+import gardenAfter from "@/images/projects/garden/after.png";
+import bathroomAfter from "@/images/projects/bathroom/after.png";
+import loftAfter from "@/images/projects/loft/after.png";
+const stats = [
+  {
+    value: "15+",
+    label: "Years of Experience",
+  },
+  {
+    value: "40+",
+    label: "Projects Completed",
+  },
+  {
+    value: "100%",
+    label: "Client Satisfaction",
+  },
+];
+---
+
+<section>
+  <Wrapper variant="standard" class="py-12 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-2 order-last lg:order-first gap-2 lg:col-span-2"
+      >
+        <Image
+          src={gardenAfter}
+          alt="Garden renovation"
+          width="800"
+          height="800"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+          class="size-full object-cover aspect-4/3 lg:aspect-3/4 col-span-1 lg:object-right"
+        />
+        <div class="col-span-1 hidden lg:flex flex-col gap-2">
+          <Image
+            src={bathroomAfter}
+            alt="Bathroom renovation"
+            width="800"
+            height="500"
+            loading="eager"
+            decoding="async"
+            aria-hidden="true"
+            class="size-full object-cover aspect-square"
+          />
+          <Image
+            src={loftAfter}
+            alt="Loft conversion"
+            width="800"
+            height="500"
+            loading="eager"
+            decoding="async"
+            aria-hidden="true"
+            class="size-full object-cover aspect-square"
+          />
+        </div>
+      </div>
+      <div>
+        <div>
+          <Text
+            tag="p"
+            variant="textXS"
+            class="text-base-600 uppercase font-medium"
+          >
+            About us</Text
+          >
+          <Text
+            tag="h2"
+            variant="displayMD"
+            class="text-base-900 tracking-tight text-balance mt-12 font-display"
+          >
+            Elevating homes through purpose, skill, and precision.
+          </Text>
+          <Text
+            tag="p"
+            variant="textBase"
+            class="leading-relaxed mt-4 text-balance text-base-600"
+          >
+            Rosewood turns renovation ideas into reality with intentional
+            design, seasoned craftsmanship, and meticulous care. Since 2008,
+            we’ve earned our place as more than a renovation company — we’re
+            partners in reshaping the way you live.
+          </Text>
+        </div>
+        <div class="flex flex-col gap-8 mt-8">
+          {
+            stats.map((stat) => (
+              <div >
+                <Text
+                  tag="span"
+                  variant="displayMD"
+                  class="text-base-900  font-display italic"
+                >
+                  {stat.value}
+                </Text>
+                <Text
+                  tag="span"
+                  variant="textXS"
+                  class="text-base-600  font-medium mt-2"
+                >
+                  {stat.label}
+                </Text>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Wrapper>
+</section>

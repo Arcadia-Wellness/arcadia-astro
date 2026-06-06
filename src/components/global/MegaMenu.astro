@@ -1,0 +1,88 @@
+---
+// Assets
+import { Image } from "astro:assets";
+import HeroImage from "@/images/assets/hero.png";
+import Logo from "@/components/assets/Logo.astro";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Icons
+import Close from "@/components/fundations/icons/Close.astro";
+const navLinks = [
+  { label: "Experiences", href: "/experiences" },
+  { label: "About", href: "/about" },
+  { label: "Your Journey", href: "/process" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Journal", href: "/journal" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Connect", href: "/contact" },
+  { label: "中文", href: "/zh" },
+];
+---
+
+<div
+  id="fullscreen-menu"
+  class="fixed inset-0 bg-white z-[60] -translate-y-full transition-transform duration-500 ease-in-out flex flex-col overflow-hidden"
+>
+  <Wrapper variant="standard" class="py-2 h-full flex flex-col py-2">
+    <div class="flex items-center justify-between">
+      <a href="/" aria-label="Home" class="focus:outline-none">
+        <Logo class="h-8 text-base-900" />
+      </a>
+      <button id="menu-close" class="focus:outline-none">
+        <Close
+          class="size-6 text-base-900 hover:text-bse-500 transition-colors"
+        />
+      </button>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 items-start h-full mt-2">
+      <Text
+        tag="h1"
+        variant="display2XL"
+        class="text-base-900 leading-none font-display">Menu</Text
+      >
+      <div class="flex flex-col gap-2 mt-auto lg:mt-0">
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="w-fit text-base-900 text-base block hover:text-base-500 duration-300"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+      <Image
+        src={HeroImage}
+        alt="Rosewood Home Improvement"
+        class="size-full object-cover hidden lg:block"
+      />
+    </div>
+  </Wrapper>
+</div>
+<script>
+  const menuToggle = document.getElementById("menu-toggle");
+  const menuClose = document.getElementById("menu-close");
+  const fullscreenMenu = document.getElementById("fullscreen-menu");
+  function toggleMenu() {
+    if (fullscreenMenu) {
+      const isHidden = fullscreenMenu.classList.contains("-translate-y-full");
+      if (isHidden) {
+        // Open menu
+        const scrollbarWidth =
+          window.innerWidth - document.documentElement.clientWidth;
+        document.body.style.paddingRight = `${scrollbarWidth}px`;
+        document.body.classList.add("overflow-hidden");
+        fullscreenMenu.classList.remove("-translate-y-full");
+      } else {
+        // Close menu
+        document.body.classList.remove("overflow-hidden");
+        document.body.style.paddingRight = "";
+        fullscreenMenu.classList.add("-translate-y-full");
+      }
+    }
+  }
+  menuToggle?.addEventListener("click", toggleMenu);
+  menuClose?.addEventListener("click", toggleMenu);
+</script>

@@ -1,0 +1,90 @@
+---
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+const steps = [
+  {
+    title: "Initial Consultation",
+    description:
+      "We start with a free, no-obligation consultation at your property. We'll listen to your ideas, assess the space, discuss your budget, and answer all your questions.",
+  },
+  {
+    title: "Design & Planning",
+    description:
+      "Our team creates detailed plans and drawings to bring your vision to life. We handle material selections, architect coordination, and all necessary permits.",
+  },
+  {
+    title: "Detailed Quotation",
+    description:
+      "You'll receive a comprehensive, itemized quote with no hidden costs. Our quotes are fixed — the price we agree is the price you pay.",
+  },
+  {
+    title: "Pre-Construction",
+    description:
+      "We order materials, schedule our specialist teams, set up site protection, and introduce your dedicated project manager.",
+  },
+  {
+    title: "Construction Phase",
+    description:
+      "Our skilled craftspeople transform your space while maintaining a clean, safe site. Your project manager provides regular updates throughout.",
+  },
+  {
+    title: "Final Walkthrough",
+    description:
+      "We conduct a thorough walkthrough together, demonstrate new features, and hand over all certificates and warranties. The job isn't done until you're satisfied.",
+  },
+];
+---
+
+<section>
+  <Wrapper class="py-12 lg:py-24">
+    <div class="max-w-3xl">
+      <Text
+        tag="h2"
+        variant="displayMD"
+        class="text-base-900 font-display tracking-tight text-balance"
+      >
+        Six steps to your dream space.
+      </Text>
+      <Text
+        tag="p"
+        variant="textSM"
+        class="text-base-600 leading-relaxed mt-4 text-balance"
+      >
+        Our proven process has been refined over hundreds of successful
+        projects. Each step is designed to keep you informed, in control, and
+        confident that your project is in expert hands.
+      </Text>
+    </div>
+    <div class="mt-12 border-y border-base-100 divide-y divide-base-100">
+      {
+        steps.map((step, index) => (
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4  py-8 lg:py-12 group lg:items-center">
+            <Text
+              tag="span"
+              variant="display4XL"
+              class="text-base-900 italic font-display lg:col-span-4"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </Text>
+            <div class="lg:col-span-8">
+              <Text
+                tag="h3"
+                variant="displaySM"
+                class="text-base-900  font-display "
+              >
+                {step.title}
+              </Text>
+              <Text
+                tag="p"
+                variant="textBase"
+                class="text-base-600  leading-relaxed text-balance mt-2"
+              >
+                {step.description}
+              </Text>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </Wrapper>
+</section>

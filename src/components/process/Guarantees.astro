@@ -1,0 +1,139 @@
+---
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+const guarantees = [
+  {
+    title: "Fixed Price Guarantee",
+    description:
+      "The quote we give is the price you pay. No hidden extras, no surprise charges. If we've underestimated something, that's on us.",
+  },
+  {
+    title: "On-Time Promise",
+    description:
+      "We commit to completion dates and honor them. In the rare event of delays outside our control, we communicate immediately.",
+  },
+  {
+    title: "Satisfaction Guarantee",
+    description:
+      "We won't consider the job complete until you're 100% happy. If something isn't right, we'll fix it — no questions asked.",
+  },
+  {
+    title: "Workmanship Warranty",
+    description:
+      "All our work is guaranteed for a minimum of 2 years. Many elements carry extended manufacturer warranties up to 25 years.",
+  },
+  {
+    title: "Full Documentation",
+    description:
+      "You'll receive comprehensive documentation including warranties, certificates, maintenance guides, and as-built drawings.",
+  },
+  {
+    title: "Aftercare Support",
+    description:
+      "Our relationship doesn't end at handover. We're here for any questions, minor adjustments, or future projects you have in mind.",
+  },
+];
+---
+
+<section>
+  <Wrapper class="py-12 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-24">
+      <div class="lg:sticky lg:top-24 h-fit">
+        <div>
+          <Text
+            tag="h2"
+            variant="displayMD"
+            class="text-base-900 font-display tracking-tight texrt-balance"
+          >
+            Our guarantees to you
+          </Text>
+          <Text
+            tag="p"
+            variant="textBase"
+            class="text-base-600 leading-relaxed mt-6"
+          >
+            We back our work with promises we intend to keep. These aren't just
+            words — they're commitments built into every project we undertake.
+          </Text>
+          <div class="flex items-center gap-8 mt-8">
+            <div>
+              <Text
+                tag="span"
+                variant="displayMD"
+                class="text-base-900 font-display italic"
+              >
+                100%
+              </Text>
+              <Text
+                tag="span"
+                variant="textXS"
+                class="text-base-600 font-medium mt-2"
+              >
+                Satisfaction rate
+              </Text>
+            </div>
+            <div>
+              <Text
+                tag="span"
+                variant="displayMD"
+                class="text-base-900 font-display italic"
+              >
+                2yr
+              </Text>
+              <Text
+                tag="span"
+                variant="textXS"
+                class="text-base-600 font-medium mt-2"
+              >
+                Minimum warranty
+              </Text>
+            </div>
+          </div>
+          <a
+            href="/free-quote"
+            class="w-fit text-base-900 mt-12 block hover:text-base-500 duration-300"
+          >
+            Get a Free Quote
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="lg:col-span-2 border-y border-base-100 divide-y divide-base-100"
+      >
+        {
+          guarantees.map((guarantee, index) => (
+            <div class="py-8 ">
+              <div class="flex items-center gap-4">
+                <Text
+                  tag="span"
+                  variant="display2XL"
+                  class="text-base-900 italic font-display"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </Text>
+                <div>
+                  <Text
+                    tag="h3"
+                    variant="displayXS"
+                    class="text-base-900 font-display"
+                  >
+                    {guarantee.title}
+                  </Text>
+                  <Text
+                    tag="p"
+                    variant="textSM"
+                    class="text-base-600  leading-relaxed mt-2"
+                  >
+                    {guarantee.description}
+                  </Text>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Wrapper>
+</section>

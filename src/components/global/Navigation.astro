@@ -1,0 +1,41 @@
+---
+// Assets
+import Logo from "@/components/assets/Logo.astro";
+// Fundations
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Burger from "@/components/fundations/icons/Burger.astro";
+import MegaMenu from "@/components/global/MegaMenu.astro";
+---
+
+<nav class="fixed w-full top-0 z-50 bg-white">
+  <Wrapper variant="standard">
+    <div class="flex py-2 items-start lg:items-center justify-between">
+      <a href="/" aria-label="Home" class="focus:outline-none">
+        <Logo class="h-8 text-base-900" />
+      </a>
+      <div class="flex flex-col text-center">
+        <a
+          href="mailto:hello@findarcadia.com"
+          class="text-[0.65rem] text-base-600 font-medium uppercase tracking-wide hover:text-accent-500 transition-colors"
+        >
+          hello@findarcadia.com
+        </a>
+        <a
+          href="/zh"
+          class="text-[0.65rem] text-base-600 font-medium uppercase tracking-wide hover:text-accent-500 transition-colors"
+        >
+          中文
+        </a>
+      </div>
+      <button
+        id="menu-toggle"
+        class="focus:outline-none"
+        aria-label="Toggle Menu"
+      >
+        <span class="sr-only">Menu</span>
+        <Burger class="size-6 group-hover:text-bse-500 transition-colors" />
+      </button>
+    </div>
+  </Wrapper>
+  <MegaMenu />
+</nav>

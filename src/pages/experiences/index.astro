@@ -1,0 +1,52 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Components
+import ServiceCard from "@/components/services/ServiceCard.astro";
+// Sections
+import MainCta from "@/components/ctas/MainCta.astro";
+// Content
+import { getCollection } from "astro:content";
+const allServices = await getCollection("services");
+allServices.sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+<BaseLayout>
+  <section>
+    <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+      <div class="max-w-4xl">
+        <Text
+          tag="p"
+          variant="textXS"
+          class="text-base-600 uppercase font-medium"
+        >
+          Services</Text
+        >
+        <Text
+          tag="h1"
+          variant="display2XL"
+          class="text-base-900 leading-none font-display mt-12"
+          >Expert services for your home transformation</Text
+        >
+        <Text
+          tag="p"
+          variant="textSM"
+          class="leading-relaxed text-balance text-base-600 mt-4"
+        >
+          Comprehensive design-and-build services covering kitchens, bathrooms,
+          extensions, loft conversions, and more. Explore how we tailor each
+          project to your home.
+        </Text>
+      </div>
+    </Wrapper>
+  </section>
+  <section>
+    <Wrapper variant="standard" class="py-12">
+      <div class="flex flex-col gap-x-8 gap-y-24">
+        {allServices.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </Wrapper>
+    <MainCta />
+  </section>
+</BaseLayout>

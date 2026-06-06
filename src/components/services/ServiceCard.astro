@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Text from "@/components/fundations/elements/Text.astro";
+interface Props {
+  service: CollectionEntry<"services">;
+}
+const { service } = Astro.props as Props;
+const { url, title, tagline, image, imageAlt } = {
+  url: `/services/${service.slug}`,
+  title: service.data.title,
+  tagline: service.data.tagline,
+  image: service.data.image?.url,
+  imageAlt: service.data.image?.alt || service.data.title,
+};
+---
+
+<article class="relative group grid grid-cols-1 lg:grid-cols-3 gap-y-8">
+  <a
+    href={url}
+    title={`Learn more about ${title}`}
+    aria-label={`View service details for ${title}`}
+    class="absolute inset-0 z-10"></a>
+  <div
+    class="overflow-hidden aspect-square lg:aspect-4/2 lg:order-last lg:col-span-2"
+  >
+    <Image
+      src={image!}
+      alt={imageAlt}
+      width={1200}
+      height={900}
+      class="object-cover object-center size-full transition-transform duration-700 group-hover:scale-110"
+      loading="lazy"
+    />
+  </div>
+  <div>
+    <Text tag="h3" variant="displayLG" class="font-display text-base-900">
+      {title}
+    </Text>
+    <Text
+      tag="p"
+      variant="textBase"
+      class="text-base-600 mt-2 max-w-sm text-balance"
+    >
+      {tagline}
+    </Text>
+    <Text
+      tag="p"
+      variant="textSM"
+      class="w-fit text-base-900 mt-8 block hover:text-base-500 duration-300"
+    >
+      Learn further
+    </Text>
+  </div>
+</article>

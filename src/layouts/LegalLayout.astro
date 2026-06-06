@@ -1,0 +1,118 @@
+---
+// Assets
+import { getCollection } from "astro:content";
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Sections
+import MainCta from "@/components/ctas/MainCta.astro";
+// Props
+const { frontmatter } = Astro.props;
+// Get all legal pages
+const allLegal = await getCollection("legal");
+// Filter out current page and get other legal pages
+const otherLegalPages = allLegal.filter(
+  (page) => page.data.title !== frontmatter.title
+);
+// Quick links array
+const quickLinks = [
+  { label: "Contact Us", href: "/contact" },
+  { label: "FAQs", href: "/faq" },
+  { label: "Request a Quote", href: "/request-a-quote" },
+];
+---
+
+<BaseLayout>
+  <section>
+    <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+      <div class="max-w-4xl">
+        <Text
+          tag="p"
+          variant="textXS"
+          class="text-base-600 uppercase font-medium"
+        >
+          Last updated on{" "}
+          <time
+            datetime={new Date(frontmatter.pubDate).toLocaleDateString(
+              "en-US",
+              {
+                year: "numeric",
+                month: "long",
+              }
+            )}
+          >
+            {
+              new Date(frontmatter.pubDate).toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+              })
+            }
+          </time>
+        </Text>
+        <Text
+          tag="h1"
+          variant="display2XL"
+          class="text-base-900 leading-none font-display mt-12"
+        >
+          {frontmatter.title}
+        </Text>
+        <Text
+          tag="p"
+          variant="textSM"
+          class="leading-relaxed text-balance text-base-600 mt-4"
+        >
+          {frontmatter.description}
+        </Text>
+      </div>
+    </Wrapper>
+  </section>
+  <section>
+    <Wrapper variant="standard" class="pb-24 pt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-y-8 lg:gap-x-12">
+        <aside class="lg:sticky lg:top-24 h-fit">
+          <Text tag="h2" variant="textLG" class="text-base-900 font-medium">
+            Quick Links
+          </Text>
+          <ul class="space-y-2 mt-4">
+            {
+              quickLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-base-600  hover:text-accent-500 transition-colors text-xs flex"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+        <Wrapper variant="prose" class="lg:col-span-3">
+          <slot />
+        </Wrapper>
+        <aside class="lg:sticky lg:top-24 h-fit">
+          <Text tag="h2" variant="textLG" class="text-base-900 font-medium">
+            Other Pages
+          </Text>
+          <ul class="space-y-2 mt-4">
+            {
+              otherLegalPages.map((page) => (
+                <li>
+                  <a
+                    href={`/legal/${page.slug}`}
+                    class="text-base-600  hover:text-accent-500 transition-colors text-xs flex"
+                  >
+                    {page.data.title}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
+      </div>
+    </Wrapper>
+  </section>
+  <MainCta />
+</BaseLayout>

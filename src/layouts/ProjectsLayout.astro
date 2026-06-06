@@ -1,0 +1,222 @@
+---
+// Assets
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+// Components
+import MainCta from "@/components/ctas/MainCta.astro";
+import BeforeAfter from "@/components/projects/BeforeAfter.astro";
+import ProjectCard from "@/components/projects/ProjectCard.astro";
+// Content
+const { frontmatter } = Astro.props;
+const allProjects = await getCollection("projects");
+const otherProjects = allProjects.filter(
+  (project) => project.data.title !== frontmatter.title
+);
+---
+
+<BaseLayout>
+  <section>
+    <section>
+      <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+        <div class="lg:col-span-8">
+          <Text
+            tag="p"
+            variant="textXS"
+            class="text-base-600 uppercase font-medium"
+            >Project
+          </Text>
+          <Text
+            tag="h1"
+            variant="display2XL"
+            class="text-base-900 leading-none font-display mt-12"
+          >
+            {frontmatter.title}
+          </Text>
+          <Text
+            tag="p"
+            variant="textSM"
+            class="leading-relaxed text-balance text-base-600 mt-4"
+          >
+            {frontmatter.summary}
+          </Text>
+        </div>
+        <dl
+          class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-12 lg:max-w-xl"
+        >
+          <div>
+            <dt>
+              <Text
+                tag="h3"
+                variant="textXS"
+                class="text-base-900 uppercase tracking-wide"
+              >
+                Service
+              </Text>
+            </dt>
+            <dd>
+              <Text tag="p" variant="textSM" class="text-base-600 mt-1">
+                {frontmatter.service}
+              </Text>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Text
+                tag="h3"
+                variant="textXS"
+                class="text-base-900 uppercase tracking-wide"
+              >
+                Location
+              </Text>
+            </dt>
+            <dd>
+              <Text tag="p" variant="textSM" class="text-base-600 mt-1">
+                {frontmatter.location}
+              </Text>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Text
+                tag="h3"
+                variant="textXS"
+                class="text-base-900 uppercase tracking-wide"
+              >
+                Duration
+              </Text>
+            </dt>
+            <dd>
+              <Text tag="p" variant="textSM" class="text-base-600 mt-1">
+                {frontmatter.duration}
+              </Text>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Text
+                tag="h3"
+                variant="textXS"
+                class="text-base-900 uppercase tracking-wide"
+              >
+                Completed
+              </Text>
+            </dt>
+            <dd>
+              <Text tag="p" variant="textSM" class="text-base-600 mt-1">
+                {
+                  new Date(frontmatter.completedAt).toLocaleDateString(
+                    "en-US",
+                    {
+                      year: "numeric",
+                      month: "long",
+                    }
+                  )
+                }
+              </Text>
+            </dd>
+          </div>
+        </dl>
+      </Wrapper>
+      <section>
+        <Wrapper variant="standard" class="pb-24 pt-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-8">
+            <div class="lg:col-span-8">
+              <div>
+                {
+                  frontmatter.gallery.length >= 2 ? (
+                    <div class="space-y-4">
+                      <BeforeAfter
+                        beforeImage={frontmatter.gallery[0]}
+                        afterImage={frontmatter.gallery[1]}
+                      />
+                      {frontmatter.gallery.length > 2 && (
+                        <div class="grid gap-4 sm:grid-cols-2">
+                          {frontmatter.gallery.slice(2).map((media) => (
+                            <div class="aspect-4/3 overflow-hidden ">
+                              <Image
+                                src={media.url}
+                                alt={media.alt || frontmatter.title}
+                                width={800}
+                                height={600}
+                                class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      {frontmatter.gallery.map((media) => (
+                        <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+                          <Image
+                            src={media.url}
+                            alt={media.alt || frontmatter.title}
+                            width={800}
+                            height={600}
+                            class="object-cover w-full h-full hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )
+                }
+              </div>
+              <Wrapper variant="prose" class="mt-12">
+                <slot />
+              </Wrapper>
+            </div>
+            <aside class="lg:col-span-4 lg:sticky lg:top-24 h-fit space-y-12">
+              <div class="flex justify-start lg:justify-end w-full">
+                <div>
+                  <Image
+                    src={frontmatter.clientImage}
+                    alt={frontmatter.clientName}
+                    width={400}
+                    height={600}
+                    class="w-full aspect-9/12 object-cover object-top"
+                  />
+                  <div class="mt-2">
+                    <Text
+                      tag="blockquote"
+                      variant="textSM"
+                      class="text-base-600 italic"
+                    >
+                      {frontmatter.clientQuote}
+                    </Text>
+                    <Text
+                      tag="p"
+                      variant="textXS"
+                      class="text-base-600 font-medium mt-4 text-right"
+                    >
+                      - {frontmatter.clientName}
+                    </Text>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </Wrapper>
+      </section>
+    </section>
+    <section>
+      <Wrapper variant="standard" class="py-24">
+        <Text
+          tag="h2"
+          variant="display2XL"
+          class="text-base-900 leading-none font-display"
+        >
+          Other Projects
+        </Text>
+        <div class="flex flex-col gap-x-8 gap-y-24 mt-12">
+          {otherProjects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </Wrapper>
+    </section>
+    <MainCta />
+  </section>
+</BaseLayout>

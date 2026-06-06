@@ -1,0 +1,121 @@
+---
+// Assets
+import { Image } from "astro:assets";
+// Fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+
+// Icons
+import ArrowLeft from "@/components/fundations/icons/ArrowLeft.astro";
+import ArrowRight from "@/components/fundations/icons/ArrowRight.astro";
+// Content
+import { getCollection } from "astro:content";
+const services = await getCollection("services");
+---
+
+<section class="overflow-hidden">
+  <Wrapper variant="paddingless" class="py-12 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <div class="lg:pl-8">
+        <div>
+          <Text
+            tag="p"
+            variant="textXS"
+            class="text-base-600 uppercase font-medium"
+          >
+            Our services</Text
+          >
+          <Text
+            tag="h2"
+            variant="displayMD"
+            class="text-base-900 tracking-tight text-balance mt-12 font-display"
+          >
+            Tailored renovation services built around your home and lifestyle
+          </Text>
+          <Text
+            tag="p"
+            variant="textSM"
+            class="text-base-600 leading-relaxed text-balance mt-4"
+          >
+            We handle everything—from initial planning to final finishes—with
+            solutions shaped to match your needs, aesthetic, and timeline.
+            <br />
+            <br />
+            Whether it’s a single-room upgrade or a full-home transformation, Rosewood
+            keeps the process smooth and stress-free.
+          </Text>
+          <div class="flex gap-2 mt-8">
+            <button aria-label="Previous slide" id="keen-slider-previous">
+              <ArrowLeft slot="icon" class="size-4" />
+            </button>
+            <button aria-label="Next slide" id="keen-slider-next">
+              <ArrowRight slot="icon" class="size-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="keen-slider" class="keen-slider overflow-visible lg:col-span-2">
+        {
+          services.map((service) => (
+            <div class="keen-slider__slide w-full max-w-xl h-full">
+              <a
+                href={`/services/${service.slug}`}
+                class="group block relative w-full overflow-hidden "
+              >
+                <div class="overflow-hidden">
+                  <Image
+                    src={service.data.image.url}
+                    alt={service.data.image.alt}
+                    width="500"
+                    height="800"
+                    loading="eager"
+                    decoding="async"
+                    aria-hidden="true"
+                    class=" w-full h-full  aspect-9/12 object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-none"
+                  />
+                </div>
+                <div class="mt-2">
+                  <Text
+                    tag="h3"
+                    variant="textSM"
+                    class="text-base-900  font-medium "
+                  >
+                    {service.data.title}
+                  </Text>
+                </div>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Wrapper>
+  <script type="module">
+    import KeenSlider from "https://cdn.jsdelivr.net/npm/keen-slider@6.8.6/+esm";
+    const keenSlider = new KeenSlider(
+      "#keen-slider",
+      {
+        loop: true,
+        slides: {
+          origin: "center",
+          perView: 1.2,
+          spacing: 5,
+        },
+        breakpoints: {
+          "(min-width: 1024px)": {
+            slides: {
+              origin: "auto",
+              perView: 2.2,
+              spacing: 10,
+            },
+          },
+        },
+      },
+      []
+    );
+    const keenSliderPrevious = document.getElementById("keen-slider-previous");
+    const keenSliderNext = document.getElementById("keen-slider-next");
+    keenSliderPrevious.addEventListener("click", () => keenSlider.prev());
+    keenSliderNext.addEventListener("click", () => keenSlider.next());
+  </script>
+</section>

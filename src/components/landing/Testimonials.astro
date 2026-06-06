@@ -1,0 +1,134 @@
+---
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import { Image } from "astro:assets";
+
+// Customer Avatars
+import avatar1 from "@/images/customers/1.png";
+import avatar2 from "@/images/customers/2.png";
+import avatar3 from "@/images/customers/3.png";
+import avatar4 from "@/images/customers/4.png";
+
+// Project Images
+import kitchenAfter from "@/images/projects/kitchen/after.png";
+import loftAfter from "@/images/projects/loft/after.png";
+import bathroomAfter from "@/images/projects/bathroom/after.png";
+import gardenAfter from "@/images/projects/garden/after.png";
+
+const testimonials = [
+  {
+    image: avatar1,
+    name: "James Mitchell",
+    role: "Homeowner",
+    quote:
+      "Rosewood transformed our outdated kitchen into a modern masterpiece. The team was professional, punctual, and the craftsmanship is outstanding.",
+  },
+  {
+    image: avatar2,
+    name: "Sarah Jenkins",
+    role: "Interior Designer",
+    quote:
+      "I've worked with many contractors, but Rosewood stands out. Their attention to detail and commitment to quality made my job so much easier.",
+  },
+  {
+    image: avatar3,
+    name: "Michael Brown",
+    role: "Property Developer",
+    quote:
+      "For our loft conversion, we needed a team we could trust. Rosewood delivered on time and within budget, exceeding our expectations.",
+  },
+  {
+    image: avatar4,
+    name: "Emily Davis",
+    role: "Architect",
+    quote:
+      "The external works on our garden path were executed perfectly. Rosewood's team is skilled, reliable, and a pleasure to work with.",
+  },
+];
+
+const gridItems: (
+  | { type: "image"; src: typeof kitchenAfter; alt: string }
+  | { type: "testimonial"; data: (typeof testimonials)[number] }
+)[] = [
+  { type: "image", src: kitchenAfter, alt: "Kitchen Renovation" },
+  { type: "testimonial", data: testimonials[0] },
+  { type: "image", src: loftAfter, alt: "Loft Conversion" },
+  { type: "testimonial", data: testimonials[1] },
+  { type: "testimonial", data: testimonials[2] },
+  { type: "image", src: bathroomAfter, alt: "Bathroom Renovation" },
+  { type: "testimonial", data: testimonials[3] },
+  { type: "image", src: gardenAfter, alt: "Garden Project" },
+];
+---
+
+<section>
+  <Wrapper variant="standard" class="py-12 lg:py-24">
+    <div class="text-center max-w-xl mx-auto">
+      <Text
+        tag="p"
+        variant="textXS"
+        class="text-base-400 uppercase font-medium"
+      >
+        our customers
+      </Text>
+      <Text
+        tag="h2"
+        variant="displayMD"
+        class="text-base-900 font-display tracking-tight text-balance mt-12"
+      >
+        Honest feedback from valued people
+      </Text>
+    </div>
+
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 mt-12 lg:mt-24"
+    >
+      {
+        gridItems.map((item) =>
+          item.type === "image" ? (
+            <div class="h-96  overflow-hidden">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          ) : (
+            <div class="h-96 p-8 bg-base-50  flex flex-col justify-between">
+              <div>
+                <span
+                  aria-hidden="true"
+                  class="text-4xl text-base-900 pointer-events-none"
+                >
+                  "
+                </span>
+                <Text tag="p" variant="textBase" class="text-base-600 mt-4">
+                  {item.data.quote}
+                </Text>
+              </div>
+              <div class="flex items-center gap-3">
+                <Image
+                  src={item.data.image}
+                  alt={item.data.name}
+                  class="size-10 rounded-full object-cover"
+                />
+                <div>
+                  <Text
+                    tag="p"
+                    variant="textSM"
+                    class="font-bold text-base-900"
+                  >
+                    {item.data.name}
+                  </Text>
+                  <Text tag="p" variant="textXS" class="text-base-400">
+                    {item.data.role}
+                  </Text>
+                </div>
+              </div>
+            </div>
+          )
+        )
+      }
+    </div>
+  </Wrapper>
+</section>

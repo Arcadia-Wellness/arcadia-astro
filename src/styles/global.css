@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
+@plugin "tailwind-scrollbar-hide";
+@theme {
+  /* Typography */
+  --font-display: "EB Garamond", "LXGW WenKai", serif;
+  --font-sans: "Switzer", "LXGW WenKai", sans-serif;
+  --font-zh-display: "LXGW WenKai", "EB Garamond", serif;
+
+  /* Accent — Deep Forest Green */
+  --color-accent-50: oklch(0.965 0.020 155);
+  --color-accent-100: oklch(0.920 0.040 155);
+  --color-accent-200: oklch(0.850 0.070 155);
+  --color-accent-300: oklch(0.750 0.100 155);
+  --color-accent-400: oklch(0.620 0.115 155);
+  --color-accent-500: oklch(0.500 0.110 155);
+  --color-accent-600: oklch(0.420 0.100 155);
+  --color-accent-700: oklch(0.360 0.090 155);
+  --color-accent-800: oklch(0.300 0.075 155);
+  --color-accent-900: oklch(0.250 0.060 155);
+  --color-accent-950: oklch(0.200 0.045 155);
+
+  /* Secondary — Warm Earth/Terracotta */
+  --color-secondary-50: oklch(0.970 0.015 50);
+  --color-secondary-100: oklch(0.930 0.035 50);
+  --color-secondary-200: oklch(0.860 0.065 50);
+  --color-secondary-300: oklch(0.760 0.095 50);
+  --color-secondary-400: oklch(0.650 0.115 50);
+  --color-secondary-500: oklch(0.550 0.120 50);
+  --color-secondary-600: oklch(0.470 0.110 50);
+  --color-secondary-700: oklch(0.400 0.095 50);
+  --color-secondary-800: oklch(0.340 0.080 50);
+  --color-secondary-900: oklch(0.280 0.060 50);
+  --color-secondary-950: oklch(0.220 0.045 50);
+
+  /* Base — Warm Cream */
+  --color-base-50: oklch(0.985 0.008 90);
+  --color-base-100: oklch(0.970 0.010 85);
+  --color-base-200: oklch(0.940 0.012 80);
+  --color-base-300: oklch(0.880 0.012 75);
+  --color-base-400: oklch(0.750 0.015 70);
+  --color-base-500: oklch(0.620 0.015 65);
+  --color-base-600: oklch(0.520 0.015 60);
+  --color-base-700: oklch(0.420 0.015 55);
+  --color-base-800: oklch(0.320 0.015 50);
+  --color-base-900: oklch(0.250 0.020 50);
+  --color-base-950: oklch(0.180 0.020 50);
+}

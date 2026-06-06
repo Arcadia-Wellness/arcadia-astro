@@ -1,0 +1,207 @@
+---
+// Fundations
+import Button from "@/components/fundations/elements/Button.astro";
+// Icons
+import SearchIcon from "@/components/fundations/icons/SearchIcon.astro";
+import { getCollection } from "astro:content";
+
+// Fetch all collections
+const posts = await getCollection("posts");
+const projects = await getCollection("projects");
+const services = await getCollection("services");
+const legal = await getCollection("legal");
+
+// Normalize data
+const searchItems = [
+  ...posts.map((post) => ({
+    title: post.data.title,
+    description: post.data.description,
+    pubDate: post.data.pubDate,
+    category: "Blog",
+    url: `/blog/posts/${post.slug}`,
+  })),
+  ...projects.map((project) => ({
+    title: project.data.title,
+    description: project.data.summary,
+    category: "Projects",
+    url: `/projects/${project.slug}`,
+  })),
+  ...services.map((service) => ({
+    title: service.data.title,
+    description: service.data.description,
+    category: "Services",
+    url: `/services/${service.slug}`,
+  })),
+  ...legal.map((doc) => ({
+    title: doc.data.title,
+    description: doc.data.description,
+    category: "Legal",
+    url: `/legal/${doc.slug}`,
+  })),
+];
+---
+
+<div class="relative">
+  <Button
+    iconOnly
+    size="base"
+    variant="muted"
+    type="button"
+    id="searchButton"
+    aria-label="Search site"
+    class="fixed right-6 bottom-6 z-50"
+  >
+    <SearchIcon slot="icon" size="sm" />
+  </Button>
+
+  <div
+    id="searchModal"
+    class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/10 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="min-h-screen px-4 text-center">
+      <div
+        class="relative inline-block w-full max-w-xl mt-12 mb-8 text-left align-middle lg:mt-48 transition-all transform"
+      >
+        <div class="hidden">
+          <button
+            type="button"
+            id="closeSearch"
+            class="cursor-pointer text-base-600 hover:text-base-600"
+            aria-label="Close search"
+          >
+            ×
+          </button>
+        </div>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search..."
+          class="w-full px-0 py-3 bg-transparent border-0 border-b border-base-200 focus:border-base-500 focus:ring-0 text-base-900 placeholder:text-base-600"
+        />
+        <div
+          id="searchResults"
+          class="w-full mt-4 overflow-hidden overflow-y-auto bg-white shadow-2xl max-h-[60vh] divide-y divide-base-100 scrollbar-hide ring-1 ring-base-200/50"
+        >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ searchItems }}>
+  window.addEventListener("load", () => {
+    const searchButton = document.getElementById("searchButton");
+    const searchModal = document.getElementById("searchModal");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    const closeSearch = document.getElementById("closeSearch");
+
+    const fuse = new Fuse(searchItems, {
+      keys: ["title", "description", "category"],
+      threshold: 0.3,
+      includeMatches: true,
+    });
+
+    searchResults.classList.add("hidden");
+
+    function openSearch(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      searchModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => searchInput.focus(), 100);
+    }
+
+    function closeSearchModal(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      searchModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      searchInput.value = "";
+      searchResults.innerHTML = "";
+      searchResults.classList.add("hidden");
+    }
+
+    function renderResults(results) {
+      if (!searchInput.value.trim()) {
+        searchResults.innerHTML = "";
+        searchResults.classList.add("hidden");
+        return;
+      }
+
+      if (results.length === 0) {
+        searchResults.innerHTML = `
+          <div class="p-8 text-center">
+            <p class="text-sm text-base-500">No results found for "${searchInput.value}"</p>
+          </div>
+        `;
+        searchResults.classList.remove("hidden");
+        return;
+      }
+
+      searchResults.innerHTML = results
+        .map(
+          (result) => `
+          <div class="relative block p-4 transition-colors duration-200 hover:bg-base-50 group">
+            <a href="${result.item.url}" class="absolute inset-0 z-10"></a>
+            <div class="flex items-center justify-between w-full mb-2">
+                <span class="inline-flex items-center text-[10px] font-medium  text-base-600 uppercase tracking-wider">
+                  ${result.item.category}
+                </span>
+                 ${
+                   result.item.pubDate
+                     ? `<span class="text-xs text-base-400">
+                  ${new Date(result.item.pubDate).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "numeric",
+                  })}
+                </span>`
+                     : ""
+                 }
+            </div>
+            <h3 class="text-sm font-medium text-base-900 group-hover:text-base-600 transition-colors">
+              ${result.item.title}
+            </h3>
+            <p class="mt-1 text-xs text-base-500 line-clamp-2">
+              ${result.item.description}
+            </p>
+          </div>
+        `
+        )
+        .join("");
+
+      searchResults.classList.remove("hidden");
+    }
+
+    searchButton.addEventListener("click", openSearch);
+    searchButton.addEventListener("touchend", openSearch);
+    closeSearch.addEventListener("click", closeSearchModal);
+    closeSearch.addEventListener("touchend", closeSearchModal);
+
+    searchInput.addEventListener("input", (e) => {
+      const value = e.target.value.trim();
+      const results = value ? fuse.search(value) : [];
+      renderResults(results);
+    });
+
+    // Close on escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !searchModal.classList.contains("hidden")) {
+        closeSearchModal();
+      }
+    });
+
+    // NEW: Click outside modal content to close
+    searchModal.addEventListener("click", (e) => {
+      const modalContent = e.target.closest(".inline-block");
+      if (!modalContent) {
+        closeSearchModal(e);
+      }
+    });
+  });
+</script>

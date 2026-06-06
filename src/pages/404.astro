@@ -1,0 +1,47 @@
+---
+// Fundations
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+---
+
+<BaseLayout hideNavigation={true} hideFooter={true}>
+  <section>
+    <Wrapper variant="standard" class="lg:h-dvh flex flex-col justify-center">
+      <div class="max-w-xl mx-auto text-center">
+        <Text
+          tag="p"
+          variant="textXS"
+          class="text-base-600 uppercase font-medium"
+        >
+          Error
+        </Text>
+        <Text
+          tag="h2"
+          variant="displayXL"
+          class="text-base-900 font-display tracking-tight text-balance mt-12"
+        >
+          Oops! we can't find that page.
+        </Text>
+        <Text
+          tag="p"
+          variant="textBase"
+          class="text-base-600 leading-relaxed mt-6 text-balance"
+        >
+          The page you are looking for might have been removed, had its name
+          changed, or is temporarily unavailable.
+        </Text>
+        <Button
+          isLink={true}
+          href="/"
+          size="base"
+          variant="default"
+          class="w-fit mt-8 mx-auto"
+        >
+          Go back home
+        </Button>
+      </div>
+    </Wrapper>
+  </section>
+</BaseLayout>

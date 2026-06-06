@@ -1,0 +1,56 @@
+---
+// Assets
+import { Image } from "astro:assets";
+// Images
+import img1 from "@/images/projects/kitchen/after.png";
+import img2 from "@/images/projects/loft/after.png";
+import img3 from "@/images/projects/bathroom/after.png";
+
+const images = [
+  { src: img1, alt: "Kitchen After" },
+  { src: img2, alt: "Loft After" },
+  { src: img3, alt: "Bathroom After" },
+];
+// fundations
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+---
+
+<section>
+  <Wrapper variant="standard" class="py-12 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <Text
+        tag="h2"
+        variant="displayMD"
+        class="text-base-900 font-display tracking-tight text-balance lg:col-span-4"
+      >
+        Built on a foundation of trust and excellence.
+      </Text>
+      <div class="lg:col-span-8 lg:columns-3">
+        <Text tag="p" variant="textSM" class="text-base-600 leading-relaxed">
+          We believe in doing things right the first time. Our attention to
+          detail ensures finishes that stand the test of time, while our
+          commitment to transparency means no hidden costs or surprises—just
+          open communication at every stage. We respect your time and home by
+          showing up as promised, maintaining a clean workspace, and finishing
+          on schedule. All of this is underpinned by our dedication to
+          eco-friendly practices, using sustainable materials and
+          energy-efficient solutions whenever possible.
+        </Text>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-12">
+      {
+        images.map((image) => (
+          <div class="aspect-square overflow-hidden relative group ">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        ))
+      }
+    </div>
+  </Wrapper>
+</section>

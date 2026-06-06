@@ -1,0 +1,91 @@
+---
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import { Image } from "astro:assets";
+// Images
+import img1 from "@/images/projects/kitchen/after.png";
+import img2 from "@/images/projects/loft/after.png";
+import img3 from "@/images/projects/bathroom/after.png";
+import img4 from "@/images/projects/garden/after.png";
+const stats = [
+  {
+    value: "15+",
+    label: "Years of Experience",
+    description:
+      "Over a decade of delivering excellence in home renovations and construction.",
+  },
+  {
+    value: "40+",
+    label: "Projects Completed",
+    description:
+      "Successfully managed and executed diverse projects from concept to completion.",
+  },
+];
+
+const images = [
+  { src: img1, alt: "Kitchen Renovation" },
+  { src: img2, alt: "Loft Conversion" },
+  { src: img3, alt: "Bathroom Remodel" },
+  { src: img4, alt: "Garden Landscape" },
+];
+---
+
+<section>
+  <Wrapper variant="standard" class="py-12 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
+      <div>
+        <Text
+          tag="h2"
+          variant="displayMD"
+          class="font-display tracking-tight text-base-900"
+        >
+          We are dedicated to transforming houses into homes through superior
+          craftsmanship and unwavering attention to detail.
+        </Text>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 text-balance">
+          {
+            stats.map((stat) => (
+              <div>
+                <Text
+                  tag="span"
+                  variant="displayMD"
+                  class="text-base-900  font-display italic"
+                >
+                  {stat.value}
+                </Text>
+
+                <Text
+                  tag="p"
+                  variant="textSM"
+                  class="font-medium text-base-900 mt-4"
+                >
+                  {stat.label}
+                </Text>
+                <Text
+                  tag="span"
+                  variant="textXS"
+                  class="text-base-600 font-medium mt-2 text-balance"
+                >
+                  {stat.description}
+                </Text>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          images.map((image) => (
+            <div class="aspect-square overflow-hidden relative group">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </Wrapper>
+</section>

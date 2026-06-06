@@ -1,0 +1,45 @@
+---
+// Assets
+import { Image } from "astro:assets";
+// Fudnations
+import Text from "@/components/fundations/elements/Text.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+// Icons
+import Plus from "@/components/fundations/icons/Plus.astro";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<div
+  id={`project-panel-${index}`}
+  class={`w-full transition-all duration-700 ease-in-out ${index === 0 ? "relative opacity-100 z-10" : "absolute top-0 left-0 opacity-0 z-0 pointer-events-none"}`}
+  data-index={index}
+>
+  <div class="w-full overflow-hidden">
+    <Image
+      src={project.data.image.url}
+      alt={project.data.image.alt}
+      width="500"
+      height="800"
+      loading="eager"
+      decoding="async"
+      aria-hidden="true"
+      class="w-full object-cover aspect-12/7"
+    />
+  </div>
+
+  <div class="flex flex-col lg:flex-row justify-between mt-2 gap-y-4">
+    <Text tag="p" variant="textSM" class="text-base-500 text-balance">
+      {project.data.summary}
+    </Text>
+    <a class="text-sm shrink-0" href={`/projects/${project.slug}`}>
+      Read further
+    </a>
+  </div>
+</div>
