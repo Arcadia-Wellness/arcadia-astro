@@ -1,34 +1,41 @@
 ---
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
 ---
 
 <section>
   <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
     <div class="max-w-4xl">
-      <Text
-        tag="p"
-        variant="textXS"
-        class="text-base-600 uppercase font-medium"
-      >
-        About Rosewood
+      <Text tag="p" variant="textXS" class="text-base-600 uppercase font-medium">
+        {locale === "zh" ? "关于沐然" : "About Arcadia"}
       </Text>
       <Text
         tag="h1"
         variant="display2XL"
-        class="text-base-900 leading-none font-display mt-12"
+        class:list={[
+          "text-base-900 leading-none mt-12",
+          locale === "zh" ? "font-zh-display tracking-tight" : "font-display",
+        ]}
       >
-        We build more than just homes; we build lasting relationships.
+        {
+          locale === "zh"
+            ? "我们修复的不仅是土地，还有行走其上的人。"
+            : "We restore more than land — we restore the humans who walk on it."
+        }
       </Text>
-      <Text
-        tag="p"
-        variant="textBase"
-        class="leading-relaxed mt-4 text-balance text-base-600"
-      >
-        Founded in 2008, Rosewood has grown from a small family business into
-        one of the most trusted home improvement companies in the region. We
-        combine traditional craftsmanship with modern techniques to create
-        spaces that inspire.
+      <Text tag="p" variant="textBase" class="leading-relaxed mt-4 text-balance text-base-600">
+        {
+          locale === "zh"
+            ? "沐然旅修是一个再生生态旅游品牌，将乡村土地转化为生物多样性的康养体验中心。我们在安大略马斯科卡的试点地点，通过森林浴、永续农业和正念修习，邀请访客在自然中重新发现身心的和谐。"
+            : "Arcadia 沐然旅修 is a regenerative ecotourism brand transforming rural land into biodiverse wellness sanctuaries. At our Muskoka pilot site, we invite guests to rediscover harmony through forest bathing, permaculture, and mindful practice."
+        }
       </Text>
     </div>
   </Wrapper>

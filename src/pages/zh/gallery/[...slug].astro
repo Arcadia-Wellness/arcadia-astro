@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import GalleryLayout from "@/layouts/GalleryLayout.astro";
+
+export async function getStaticPaths() {
+  const gallery = await getCollection("gallery");
+  return gallery.map((page) => ({
+    params: { slug: page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<GalleryLayout frontmatter={page.data}>
+  <Content />
+</GalleryLayout>

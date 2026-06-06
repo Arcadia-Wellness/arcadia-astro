@@ -1,19 +1,17 @@
 ---
 title: Service Area
-description: Areas where our services are available.
+description: Geographic area served by Arcadia wellness experiences
 pubDate: 2026-01-01
 ---
 
+# Service Area
 
+Arcadia 沐然旅修 operates at **2061 Muskoka Rd 169, Gravenhurst, Ontario, Canada**.
 
-Rosewood Construction provides residential and commercial construction services throughout Southern California, including:
+Our primary visitors travel from:
 
-- Los Angeles
-- Pasadena
-- Glendale
-- Burbank
-- Santa Monica
-- San Fernando Valley
-- Surrounding areas
+- Greater Toronto Area (~2 hours)
+- Ottawa and Eastern Ontario
+- Chinese diaspora communities across Ontario
 
-If your city is not listed, please contact us at (555) 123-4567 to confirm availability. We are committed to serving our clients wherever possible.
+All experiences are day programs at our Muskoka pilot site. Directions are provided upon booking confirmation.

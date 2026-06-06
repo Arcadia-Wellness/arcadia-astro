@@ -1,0 +1,22 @@
+---
+import {
+  getAlternateLocale,
+  getLocaleFromPath,
+  getLocalizedPath,
+  type Locale,
+} from "@/lib/i18n";
+
+const locale: Locale = Astro.props.locale ?? getLocaleFromPath(Astro.url.pathname);
+const alternateLocale = getAlternateLocale(locale);
+const alternatePath = getLocalizedPath(Astro.url.pathname, alternateLocale);
+const label = alternateLocale === "zh" ? "中文" : "EN";
+---
+
+<a
+  href={alternatePath}
+  class="text-[0.65rem] text-base-600 font-medium uppercase tracking-wide hover:text-accent-500 transition-colors"
+  hreflang={alternateLocale}
+  lang={alternateLocale}
+>
+  {label}
+</a>

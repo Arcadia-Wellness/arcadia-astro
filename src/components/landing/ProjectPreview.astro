@@ -1,148 +1,46 @@
 ---
-// Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import ProjectTabPanel from "@/components/projects/ProjectTabPanel.astro";
-// Content
+import GalleryCard from "@/components/gallery/GalleryCard.astro";
 import { getCollection } from "astro:content";
-const allProjects = await getCollection("projects");
-allProjects.sort((a, b) => {
-  const dateA = new Date(a.data.completedAt ?? 0).getTime();
-  const dateB = new Date(b.data.completedAt ?? 0).getTime();
-  return dateB - dateA;
-});
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+const gallery = await getCollection("gallery");
 ---
 
-<section id="project-tabs">
+<section>
   <Wrapper variant="standard" class="py-12 lg:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-      <div class="flex flex-col justify-center">
-        <div>
-          <Text
-            tag="p"
-            variant="textXS"
-            class="text-base-600 uppercase font-medium"
-          >
-            Latest projects</Text
-          >
-          <Text
-            tag="h2"
-            variant="displayMD"
-            class="text-base-900 font-display tracking-tight text-balance mt-12"
-          >
-            Put us to work on every kind of project
-          </Text>
-
-          <Text
-            tag="p"
-            variant="textBase"
-            class="leading-relaxed mt-4 text-balance text-base-600"
-          >
-            From kitchen and bathroom renovations to loft conversions and
-            outdoor landscaping — our team delivers beautiful, lasting results
-            tailored to your lifestyle.
-          </Text>
-        </div>
-
-        <div class="flex flex-col gap-2 mt-8">
-          {
-            allProjects.map((project, index) => (
-              <button
-                id={`project-tab-btn-${index}`}
-                class={`group flex items-center gap-4 text-left cursor-pointer focus:outline-none ${index === 0 ? "active" : ""}`}
-                data-index={index}
-                aria-label={`Show project ${project.data.title}`}
-              >
-                <span class="text-base-400 font-display italic tracking-wide text-sm group-hover:text-black transition-colors group-[.active]:text-black group-[.active]:font-medium">
-                  0{index + 1}
-                </span>
-                <span class="text-base-400 tracking-wide text-sm group-hover:text-black transition-colors group-[.active]:text-black group-[.active]:font-medium">
-                  {project.data.title}
-                </span>
-              </button>
-            ))
-          }
-        </div>
-      </div>
-
-      <div class="relative w-full lg:col-span-2">
+    <div class="max-w-xl">
+      <Text tag="p" variant="textXS" class="text-base-600 uppercase font-medium">
+        {locale === "zh" ? "影像故事" : "Photo stories"}
+      </Text>
+      <Text
+        tag="h2"
+        variant="displayMD"
+        class:list={[
+          "text-base-900 tracking-tight text-balance mt-12",
+          locale === "zh" ? "font-zh-display" : "font-display",
+        ]}
+      >
+        {locale === "zh" ? "土地与季节的记录" : "Land and seasons, documented"}
+      </Text>
+      <Text tag="p" variant="textBase" class="leading-relaxed mt-4 text-balance text-base-600">
         {
-          allProjects.map((project, index) => (
-            <ProjectTabPanel project={project} index={index} />
-          ))
+          locale === "zh"
+            ? "从春芽到冬霜，影像记录沐然土地的再生旅程与四季更迭。"
+            : "From spring buds to winter frost — visual stories of regeneration and seasonal change at our Muskoka sanctuary."
         }
-      </div>
+      </Text>
+    </div>
+    <div class="flex flex-col gap-y-24 mt-12">
+      {gallery.map((item) => (
+        <GalleryCard item={item} locale={locale} />
+      ))}
     </div>
   </Wrapper>
 </section>
-<script>
-  function setupTabs() {
-    const buttons = document.querySelectorAll("[id^='project-tab-btn-']");
-    const panels = document.querySelectorAll("[id^='project-panel-']");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const index = (btn as HTMLElement).dataset.index;
-        // Update buttons state
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        // Update panels state
-        panels.forEach((p) => {
-          p.classList.remove("relative", "opacity-100", "z-10");
-          p.classList.add(
-            "absolute",
-            "top-0",
-            "left-0",
-            "opacity-0",
-            "z-0",
-            "pointer-events-none"
-          );
-        });
-        const activePanel = document.getElementById(`project-panel-${index}`);
-        if (activePanel) {
-          activePanel.classList.remove(
-            "absolute",
-            "top-0",
-            "left-0",
-            "opacity-0",
-            "z-0",
-            "pointer-events-none"
-          );
-          activePanel.classList.add("relative", "opacity-100", "z-10");
-        }
-      });
-    });
-  }
-  // Run on initial load
-  setupTabs();
-  // Run on view transitions navigation
-  document.addEventListener("astro:page-load", setupTabs);
-</script>
-
-<script>
-  function setupTabs() {
-    const buttons = document.querySelectorAll("[id^='project-tab-btn-']");
-    const panels = document.querySelectorAll("[id^='project-panel-']");
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const index = (btn as HTMLElement).dataset.index;
-        // Update buttons state
-        buttons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        // Update panels state
-        panels.forEach((p) => {
-          p.classList.remove("opacity-100", "z-10");
-          p.classList.add("opacity-0", "z-0");
-        });
-        const activePanel = document.getElementById(`project-panel-${index}`);
-        if (activePanel) {
-          activePanel.classList.remove("opacity-0", "z-0");
-          activePanel.classList.add("opacity-100", "z-10");
-        }
-      });
-    });
-  }
-  // Run on initial load
-  setupTabs();
-  // Run on view transitions navigation
-  document.addEventListener("astro:page-load", setupTabs);
-</script>

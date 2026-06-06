@@ -11,6 +11,9 @@ season: ["spring", "summer", "autumn"]
 duration: "1.5-2 hours"
 groupSize: "2-6 people"
 tags: ["tea", "meditation", "cultural-practice", "gongfu-cha"]
+image:
+  url: ../../images/assets/hero.png
+  alt: "Traditional tea ceremony in outdoor pavilion"
 ---
 
 ## The Practice

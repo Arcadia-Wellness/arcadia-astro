@@ -2,31 +2,48 @@
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import { Image } from "astro:assets";
-// Images
-import img1 from "@/images/projects/kitchen/after.png";
-import img2 from "@/images/projects/loft/after.png";
-import img3 from "@/images/projects/bathroom/after.png";
-import img4 from "@/images/projects/garden/after.png";
-const stats = [
-  {
-    value: "15+",
-    label: "Years of Experience",
-    description:
-      "Over a decade of delivering excellence in home renovations and construction.",
-  },
-  {
-    value: "40+",
-    label: "Projects Completed",
-    description:
-      "Successfully managed and executed diverse projects from concept to completion.",
-  },
-];
+import HeroImage from "@/images/assets/hero.png";
+import CtaImage from "@/images/assets/cta.png";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+
+const pillars =
+  locale === "zh"
+    ? [
+        {
+          value: "再生",
+          label: "Regeneration",
+          description: "不仅是减少伤害，而是主动恢复生态系统与生物多样性。",
+        },
+        {
+          value: "沉浸",
+          label: "Immersion",
+          description: "森林疗法、户外修习空间、自然材料的生物亲和设计。",
+        },
+      ]
+    : [
+        {
+          value: "Regeneration",
+          label: "Active restoration",
+          description: "Not sustainability alone — actively restoring ecosystems and biodiversity.",
+        },
+        {
+          value: "Immersion",
+          label: "Nature connection",
+          description: "Forest therapy, outdoor practice spaces, biophilic design with natural materials.",
+        },
+      ];
 
 const images = [
-  { src: img1, alt: "Kitchen Renovation" },
-  { src: img2, alt: "Loft Conversion" },
-  { src: img3, alt: "Bathroom Remodel" },
-  { src: img4, alt: "Garden Landscape" },
+  { src: HeroImage, alt: "Muskoka forest" },
+  { src: CtaImage, alt: "Outdoor practice pavilion" },
+  { src: HeroImage, alt: "Permaculture garden" },
+  { src: CtaImage, alt: "Seasonal gathering space" },
 ];
 ---
 
@@ -34,38 +51,24 @@ const images = [
   <Wrapper variant="standard" class="py-12 lg:py-24">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
       <div>
-        <Text
-          tag="h2"
-          variant="displayMD"
-          class="font-display tracking-tight text-base-900"
-        >
-          We are dedicated to transforming houses into homes through superior
-          craftsmanship and unwavering attention to detail.
+        <Text tag="h2" variant="displayMD" class="font-display tracking-tight text-base-900">
+          {
+            locale === "zh"
+              ? "创造无压力的世界，让人类与地球和谐共生。"
+              : "Create a stress-free world where people live in harmony with the planet."
+          }
         </Text>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12 text-balance">
           {
-            stats.map((stat) => (
+            pillars.map((stat) => (
               <div>
-                <Text
-                  tag="span"
-                  variant="displayMD"
-                  class="text-base-900  font-display italic"
-                >
+                <Text tag="span" variant="displayMD" class="text-base-900 font-display italic">
                   {stat.value}
                 </Text>
-
-                <Text
-                  tag="p"
-                  variant="textSM"
-                  class="font-medium text-base-900 mt-4"
-                >
+                <Text tag="p" variant="textSM" class="font-medium text-base-900 mt-4">
                   {stat.label}
                 </Text>
-                <Text
-                  tag="span"
-                  variant="textXS"
-                  class="text-base-600 font-medium mt-2 text-balance"
-                >
+                <Text tag="span" variant="textXS" class="text-base-600 font-medium mt-2 text-balance block">
                   {stat.description}
                 </Text>
               </div>
@@ -80,7 +83,7 @@ const images = [
               <Image
                 src={image.src}
                 alt={image.alt}
-                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
               />
             </div>
           ))

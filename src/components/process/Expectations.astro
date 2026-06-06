@@ -2,34 +2,58 @@
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import { Image } from "astro:assets";
-// Images
-import img1 from "@/images/projects/kitchen/after.png";
-import img2 from "@/images/projects/loft/after.png";
-const expectations = [
-  {
-    title: "Clear Communication",
-    description:
-      "Your dedicated project manager keeps you informed at every stage. Weekly updates, instant responses to questions, and no surprises.",
-  },
-  {
-    title: "Respect for Your Home",
-    description:
-      "We treat your property as if it were our own. Daily cleanup, dust barriers, and protective coverings are standard practice.",
-  },
-  {
-    title: "On-Time Delivery",
-    description:
-      "We commit to realistic timelines and stick to them. If anything affects the schedule, you'll know immediately.",
-  },
-  {
-    title: "Quality Guaranteed",
-    description:
-      "Every aspect of our work is covered by our comprehensive warranty. We stand behind our craftsmanship, period.",
-  },
-];
+import HeroImage from "@/images/assets/hero.png";
+import CtaImage from "@/images/assets/cta.png";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+
+const expectations =
+  locale === "zh"
+    ? [
+        {
+          title: "温和引导",
+          description: "认证引导师以从容、非评判的方式陪伴您，无需任何户外或冥想经验。",
+        },
+        {
+          title: "尊重自然",
+          description: "我们遵循森林疗法伦理，保护土地与野生动物，最小化对生态的影响。",
+        },
+        {
+          title: "季节感知",
+          description: "体验内容随季节调整——春芽、夏荫、秋色、冬静，各有独特的邀请。",
+        },
+        {
+          title: "小规模团体",
+          description: "每组 2–8 人，确保个人关注与深度连接，而非走马观花。",
+        },
+      ]
+    : [
+        {
+          title: "Gentle Guidance",
+          description: "Certified guides accompany you without judgment — no outdoor or meditation experience required.",
+        },
+        {
+          title: "Respect for Nature",
+          description: "We follow forest therapy ethics, protecting land and wildlife with minimal ecological impact.",
+        },
+        {
+          title: "Seasonal Awareness",
+          description: "Experiences shift with the seasons — spring buds, summer canopy, autumn color, winter stillness.",
+        },
+        {
+          title: "Small Groups",
+          description: "Groups of 2–8 ensure personal attention and depth, not rushed tourism.",
+        },
+      ];
+
 const images = [
-  { src: img1, alt: "Quality Craftsmanship" },
-  { src: img2, alt: "Professional Installation" },
+  { src: HeroImage, alt: "Forest bathing path" },
+  { src: CtaImage, alt: "Outdoor pavilion" },
 ];
 ---
 
@@ -37,38 +61,24 @@ const images = [
   <Wrapper>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
       <div>
-        <Text
-          tag="h2"
-          variant="displayMD"
-          class="text-base-900 font-display tracking-tight text-balance"
-        >
-          What you can expect when working with us.
+        <Text tag="h2" variant="displayMD" class="text-base-900 font-display tracking-tight text-balance">
+          {locale === "zh" ? "您可期待的体验" : "What you can expect from us."}
         </Text>
-        <Text
-          tag="p"
-          variant="textSM"
-          class="text-base-600 leading-relaxed mt-6 text-balance"
-        >
-          Beyond the technical expertise, we pride ourselves on delivering an
-          experience that's as exceptional as the finished result. Here's our
-          promise to you.
+        <Text tag="p" variant="textSM" class="text-base-600 leading-relaxed mt-6 text-balance">
+          {
+            locale === "zh"
+              ? "除了专业的引导，我们更重视您在整个旅程中的感受——被欢迎、被看见、被尊重。"
+              : "Beyond expert guidance, we care about how you feel throughout — welcomed, seen, and respected."
+          }
         </Text>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-12">
           {
             expectations.map((item) => (
               <div>
-                <Text
-                  tag="h3"
-                  variant="textBase"
-                  class="text-base-900  font-medium"
-                >
+                <Text tag="h3" variant="textBase" class="text-base-900 font-medium">
                   {item.title}
                 </Text>
-                <Text
-                  tag="p"
-                  variant="textXS"
-                  class="text-base-600  leading-relaxed mt-2"
-                >
+                <Text tag="p" variant="textXS" class="text-base-600 leading-relaxed mt-2">
                   {item.description}
                 </Text>
               </div>
@@ -79,13 +89,11 @@ const images = [
       <div class="grid grid-cols-2 gap-2">
         {
           images.map((image, index) => (
-            <div
-              class={`overflow-hidden relative group  ${index === 0 ? "aspect-[3/4]" : "aspect-[3/4] mt-12"}`}
-            >
+            <div class={`overflow-hidden relative group ${index === 0 ? "aspect-[3/4]" : "aspect-[3/4] mt-12"}`}>
               <Image
                 src={image.src}
                 alt={image.alt}
-                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                class="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
               />
             </div>
           ))

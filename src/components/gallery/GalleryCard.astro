@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Text from "@/components/fundations/elements/Text.astro";
+import { pickLocalized, type Locale } from "@/lib/i18n";
+
+interface Props {
+  item: CollectionEntry<"gallery">;
+  locale?: Locale;
+}
+
+const { item, locale = "en" } = Astro.props as Props;
+const title =
+  pickLocalized(locale, item.data.title, item.data.titleZh) ?? item.data.title;
+const summary =
+  pickLocalized(locale, item.data.summary, item.data.summaryZh) ?? item.data.summary;
+const url = locale === "zh" ? `/zh/gallery/${item.id}` : `/gallery/${item.id}`;
+---
+
+<article class="relative group grid grid-cols-1 lg:grid-cols-3 gap-y-8">
+  <a href={url} class="absolute inset-0 z-10" aria-label={`View ${title}`}></a>
+  <div class="overflow-hidden aspect-square lg:aspect-4/2 lg:order-last lg:col-span-2">
+    <Image
+      src={item.data.image.url}
+      alt={item.data.image.alt || title}
+      width={1200}
+      height={900}
+      class="object-cover object-center size-full grayscale hover:grayscale-0 transition-all duration-500 ease-in-out group-hover:scale-105"
+      loading="lazy"
+    />
+  </div>
+  <div>
+    <Text tag="h3" variant="displayLG" class="font-display text-base-900">
+      {title}
+    </Text>
+    <Text tag="p" variant="textBase" class="text-base-600 mt-2 max-w-sm text-balance">
+      {summary}
+    </Text>
+    {item.data.season && (
+      <Text tag="p" variant="textXS" class="text-base-500 uppercase mt-4">
+        {item.data.season}
+      </Text>
+    )}
+  </div>
+</article>

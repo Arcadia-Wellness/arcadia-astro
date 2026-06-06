@@ -2,28 +2,32 @@
 // Fundations
 import "@/styles/global.css";
 import BaseHead from "@/components/fundations/head/BaseHead.astro";
-// Components
 import Footer from "@/components/global/Footer.astro";
 import Navigation from "@/components/global/Navigation.astro";
 import Search from "@/components/global/Search.astro";
-// Hides the  navigation, or footer on selected screens by passing props:
-// <BaseLayout hideNavigation={true} hideFooter={true}>
-// Use navTransparent={true} for transparent nav on dark hero sections
+import { getLocaleFromPath, type Locale } from "@/lib/i18n";
+
 const {
   hideNavigation = false,
   hideFooter = false,
   navTransparent = false,
+  lang,
+  title,
+  description,
+  canonical,
 } = Astro.props;
+
+const locale: Locale = lang ?? getLocaleFromPath(Astro.url.pathname);
 ---
 
-<html lang="en" class="scroll-smooth">
+<html lang={locale} class="scroll-smooth">
   <head>
-    <BaseHead />
+    <BaseHead title={title} description={description} canonical={canonical} locale={locale} />
   </head>
-  <body class="flex flex-col bg-white lg:min-h-dvh">
-    {!hideNavigation && <Navigation transparent={navTransparent} />}
+  <body class="flex flex-col bg-base-50 lg:min-h-dvh">
+    {!hideNavigation && <Navigation transparent={navTransparent} locale={locale} />}
     <main class="grow"><slot /></main>
-    {!hideFooter && <Footer />}
+    {!hideFooter && <Footer locale={locale} />}
     <Search />
   </body>
 </html>

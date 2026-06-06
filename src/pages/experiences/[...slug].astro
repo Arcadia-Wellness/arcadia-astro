@@ -2,10 +2,10 @@
 import { getCollection, render } from "astro:content";
 import ServicesLayout from "@/layouts/ServicesLayout.astro";
 export async function getStaticPaths() {
-  const services = await getCollection("services");
-  const paths = services.map((page) => {
+  const experiences = await getCollection("experiences");
+  const paths = experiences.map((page) => {
     return {
-      params: { slug: page.slug },
+      params: { slug: page.id },
       props: { page },
       trailingSlash: false,
     };

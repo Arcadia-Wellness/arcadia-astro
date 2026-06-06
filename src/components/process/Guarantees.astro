@@ -1,132 +1,88 @@
 ---
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
-import Button from "@/components/fundations/elements/Button.astro";
-const guarantees = [
-  {
-    title: "Fixed Price Guarantee",
-    description:
-      "The quote we give is the price you pay. No hidden extras, no surprise charges. If we've underestimated something, that's on us.",
-  },
-  {
-    title: "On-Time Promise",
-    description:
-      "We commit to completion dates and honor them. In the rare event of delays outside our control, we communicate immediately.",
-  },
-  {
-    title: "Satisfaction Guarantee",
-    description:
-      "We won't consider the job complete until you're 100% happy. If something isn't right, we'll fix it — no questions asked.",
-  },
-  {
-    title: "Workmanship Warranty",
-    description:
-      "All our work is guaranteed for a minimum of 2 years. Many elements carry extended manufacturer warranties up to 25 years.",
-  },
-  {
-    title: "Full Documentation",
-    description:
-      "You'll receive comprehensive documentation including warranties, certificates, maintenance guides, and as-built drawings.",
-  },
-  {
-    title: "Aftercare Support",
-    description:
-      "Our relationship doesn't end at handover. We're here for any questions, minor adjustments, or future projects you have in mind.",
-  },
-];
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+
+const commitments =
+  locale === "zh"
+    ? [
+        {
+          title: "透明沟通",
+          description: "预订前即明确体验内容、时长与准备事项，无隐藏费用或意外要求。",
+        },
+        {
+          title: "安全第一",
+          description: "所有户外体验均配备急救物资，引导师持有相关认证，并根据天气调整安排。",
+        },
+        {
+          title: "满意承诺",
+          description: "若体验未达到您的合理期望，我们愿意倾听并寻找解决方案。",
+        },
+        {
+          title: "生态伦理",
+          description: "我们遵循 Leave No Trace 原则，所有活动以土地再生为核心。",
+        },
+      ]
+    : [
+        {
+          title: "Transparent Communication",
+          description: "Experience content, duration, and preparation are clear before booking — no hidden fees.",
+        },
+        {
+          title: "Safety First",
+          description: "Outdoor experiences include first aid supplies; guides hold certifications and adjust for weather.",
+        },
+        {
+          title: "Satisfaction Commitment",
+          description: "If an experience falls short of reasonable expectations, we listen and seek solutions.",
+        },
+        {
+          title: "Ecological Ethics",
+          description: "We follow Leave No Trace principles; all activities center on land regeneration.",
+        },
+      ];
+
+const contactHref = locale === "zh" ? "/zh/contact" : "/contact";
 ---
 
 <section>
   <Wrapper class="py-12 lg:py-24">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-24">
       <div class="lg:sticky lg:top-24 h-fit">
-        <div>
-          <Text
-            tag="h2"
-            variant="displayMD"
-            class="text-base-900 font-display tracking-tight texrt-balance"
-          >
-            Our guarantees to you
-          </Text>
-          <Text
-            tag="p"
-            variant="textBase"
-            class="text-base-600 leading-relaxed mt-6"
-          >
-            We back our work with promises we intend to keep. These aren't just
-            words — they're commitments built into every project we undertake.
-          </Text>
-          <div class="flex items-center gap-8 mt-8">
-            <div>
-              <Text
-                tag="span"
-                variant="displayMD"
-                class="text-base-900 font-display italic"
-              >
-                100%
-              </Text>
-              <Text
-                tag="span"
-                variant="textXS"
-                class="text-base-600 font-medium mt-2"
-              >
-                Satisfaction rate
-              </Text>
-            </div>
-            <div>
-              <Text
-                tag="span"
-                variant="displayMD"
-                class="text-base-900 font-display italic"
-              >
-                2yr
-              </Text>
-              <Text
-                tag="span"
-                variant="textXS"
-                class="text-base-600 font-medium mt-2"
-              >
-                Minimum warranty
-              </Text>
-            </div>
-          </div>
-          <a
-            href="/free-quote"
-            class="w-fit text-base-900 mt-12 block hover:text-base-500 duration-300"
-          >
-            Get a Free Quote
-          </a>
-        </div>
+        <Text tag="h2" variant="displayMD" class="text-base-900 font-display tracking-tight">
+          {locale === "zh" ? "我们的承诺" : "Our commitments to you"}
+        </Text>
+        <Text tag="p" variant="textBase" class="text-base-600 leading-relaxed mt-6">
+          {
+            locale === "zh"
+              ? "这些不仅是文字——它们融入我们设计的每项体验与每次互动。"
+              : "These aren't just words — they're built into every experience we design and every interaction we share."
+          }
+        </Text>
+        <a href={contactHref} class="w-fit text-base-900 mt-12 block hover:text-accent-500 duration-300">
+          {locale === "zh" ? "联系我们" : "Get in touch"}
+        </a>
       </div>
-
-      <div
-        class="lg:col-span-2 border-y border-base-100 divide-y divide-base-100"
-      >
+      <div class="lg:col-span-2 border-y border-base-100 divide-y divide-base-100">
         {
-          guarantees.map((guarantee, index) => (
-            <div class="py-8 ">
+          commitments.map((item, index) => (
+            <div class="py-8">
               <div class="flex items-center gap-4">
-                <Text
-                  tag="span"
-                  variant="display2XL"
-                  class="text-base-900 italic font-display"
-                >
+                <Text tag="span" variant="display2XL" class="text-base-900 italic font-display">
                   {String(index + 1).padStart(2, "0")}
                 </Text>
                 <div>
-                  <Text
-                    tag="h3"
-                    variant="displayXS"
-                    class="text-base-900 font-display"
-                  >
-                    {guarantee.title}
+                  <Text tag="h3" variant="displayXS" class="text-base-900 font-display">
+                    {item.title}
                   </Text>
-                  <Text
-                    tag="p"
-                    variant="textSM"
-                    class="text-base-600  leading-relaxed mt-2"
-                  >
-                    {guarantee.description}
+                  <Text tag="p" variant="textSM" class="text-base-600 leading-relaxed mt-2">
+                    {item.description}
                   </Text>
                 </div>
               </div>

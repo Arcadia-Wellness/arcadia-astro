@@ -11,6 +11,9 @@ season: ["all"]
 duration: "1-2 hours per session"
 groupSize: "3-10 people"
 tags: ["yoga", "mindfulness", "movement", "nature"]
+image:
+  url: ../../images/assets/cta.png
+  alt: "Yoga practice on outdoor platform in Muskoka"
 ---
 
 ## The Practice

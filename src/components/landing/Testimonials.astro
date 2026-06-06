@@ -1,133 +1,97 @@
 ---
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
-import { Image } from "astro:assets";
+import type { Locale } from "@/lib/i18n";
 
-// Customer Avatars
-import avatar1 from "@/images/customers/1.png";
-import avatar2 from "@/images/customers/2.png";
-import avatar3 from "@/images/customers/3.png";
-import avatar4 from "@/images/customers/4.png";
+interface Props {
+  locale?: Locale;
+}
 
-// Project Images
-import kitchenAfter from "@/images/projects/kitchen/after.png";
-import loftAfter from "@/images/projects/loft/after.png";
-import bathroomAfter from "@/images/projects/bathroom/after.png";
-import gardenAfter from "@/images/projects/garden/after.png";
+const { locale = "en" } = Astro.props as Props;
 
-const testimonials = [
-  {
-    image: avatar1,
-    name: "James Mitchell",
-    role: "Homeowner",
-    quote:
-      "Rosewood transformed our outdated kitchen into a modern masterpiece. The team was professional, punctual, and the craftsmanship is outstanding.",
-  },
-  {
-    image: avatar2,
-    name: "Sarah Jenkins",
-    role: "Interior Designer",
-    quote:
-      "I've worked with many contractors, but Rosewood stands out. Their attention to detail and commitment to quality made my job so much easier.",
-  },
-  {
-    image: avatar3,
-    name: "Michael Brown",
-    role: "Property Developer",
-    quote:
-      "For our loft conversion, we needed a team we could trust. Rosewood delivered on time and within budget, exceeding our expectations.",
-  },
-  {
-    image: avatar4,
-    name: "Emily Davis",
-    role: "Architect",
-    quote:
-      "The external works on our garden path were executed perfectly. Rosewood's team is skilled, reliable, and a pleasure to work with.",
-  },
-];
-
-const gridItems: (
-  | { type: "image"; src: typeof kitchenAfter; alt: string }
-  | { type: "testimonial"; data: (typeof testimonials)[number] }
-)[] = [
-  { type: "image", src: kitchenAfter, alt: "Kitchen Renovation" },
-  { type: "testimonial", data: testimonials[0] },
-  { type: "image", src: loftAfter, alt: "Loft Conversion" },
-  { type: "testimonial", data: testimonials[1] },
-  { type: "testimonial", data: testimonials[2] },
-  { type: "image", src: bathroomAfter, alt: "Bathroom Renovation" },
-  { type: "testimonial", data: testimonials[3] },
-  { type: "image", src: gardenAfter, alt: "Garden Project" },
-];
+const testimonials =
+  locale === "zh"
+    ? [
+        {
+          name: "林小姐",
+          role: "多伦多",
+          quote:
+            "森林浴的体验让我第一次真正'听见'了森林。引导师非常温柔，整个过程像一次深度的冥想。",
+        },
+        {
+          name: "David Chen",
+          role: "温哥华",
+          quote:
+            "茶道体验将东方传统与加拿大荒野完美结合。户外 pavilion 的设置令人难忘。",
+        },
+        {
+          name: "Emma R.",
+          role: "渥太华",
+          quote:
+            "永续农业工作坊不仅学到了技能，更理解了再生与可持续的区别。会再来。",
+        },
+      ]
+    : [
+        {
+          name: "Sarah L.",
+          role: "Toronto",
+          quote:
+            "The forest bathing experience was transformative. I heard the forest for the first time — guided with such gentleness and presence.",
+        },
+        {
+          name: "Michael T.",
+          role: "Vancouver",
+          quote:
+            "The tea ceremony in the outdoor pavilion was unforgettable — East meets West in the most beautiful way.",
+        },
+        {
+          name: "Emma R.",
+          role: "Ottawa",
+          quote:
+            "The permaculture workshop taught me real skills and helped me understand regeneration beyond sustainability. I'll return.",
+        },
+      ];
 ---
 
 <section>
   <Wrapper variant="standard" class="py-12 lg:py-24">
     <div class="text-center max-w-xl mx-auto">
-      <Text
-        tag="p"
-        variant="textXS"
-        class="text-base-400 uppercase font-medium"
-      >
-        our customers
+      <Text tag="p" variant="textXS" class="text-base-400 uppercase font-medium">
+        {locale === "zh" ? "访客心声" : "Guest reflections"}
       </Text>
       <Text
         tag="h2"
         variant="displayMD"
-        class="text-base-900 font-display tracking-tight text-balance mt-12"
+        class:list={[
+          "text-base-900 tracking-tight text-balance mt-12",
+          locale === "zh" ? "font-zh-display" : "font-display",
+        ]}
       >
-        Honest feedback from valued people
+        {locale === "zh" ? "来自森林的真实回响" : "Honest echoes from the forest"}
       </Text>
     </div>
-
-    <div
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 mt-12 lg:mt-24"
-    >
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 lg:mt-24">
       {
-        gridItems.map((item) =>
-          item.type === "image" ? (
-            <div class="h-96  overflow-hidden">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-              />
+        testimonials.map((item) => (
+          <div class="p-8 bg-base-100 flex flex-col justify-between min-h-64">
+            <div>
+              <span aria-hidden="true" class="text-4xl text-base-900 pointer-events-none">
+                "
+              </span>
+              <Text tag="p" variant="textBase" class="text-base-600 mt-4 leading-relaxed">
+                {item.quote}
+              </Text>
             </div>
-          ) : (
-            <div class="h-96 p-8 bg-base-50  flex flex-col justify-between">
-              <div>
-                <span
-                  aria-hidden="true"
-                  class="text-4xl text-base-900 pointer-events-none"
-                >
-                  "
-                </span>
-                <Text tag="p" variant="textBase" class="text-base-600 mt-4">
-                  {item.data.quote}
-                </Text>
-              </div>
-              <div class="flex items-center gap-3">
-                <Image
-                  src={item.data.image}
-                  alt={item.data.name}
-                  class="size-10 rounded-full object-cover"
-                />
-                <div>
-                  <Text
-                    tag="p"
-                    variant="textSM"
-                    class="font-bold text-base-900"
-                  >
-                    {item.data.name}
-                  </Text>
-                  <Text tag="p" variant="textXS" class="text-base-400">
-                    {item.data.role}
-                  </Text>
-                </div>
-              </div>
+            <div class="mt-8">
+              <Text tag="p" variant="textSM" class="font-medium text-base-900">
+                {item.name}
+              </Text>
+              <Text tag="p" variant="textXS" class="text-base-400">
+                {item.role}
+              </Text>
             </div>
-          )
-        )
+          </div>
+        ))
       }
     </div>
   </Wrapper>

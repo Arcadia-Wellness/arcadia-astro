@@ -1,0 +1,33 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import GalleryCard from "@/components/gallery/GalleryCard.astro";
+import MainCta from "@/components/ctas/MainCta.astro";
+import { getCollection } from "astro:content";
+
+const gallery = await getCollection("gallery");
+---
+
+<BaseLayout
+  title="Gallery — Arcadia Land & Seasons"
+  description="Photo stories documenting regeneration, seasonal change, and the restoration journey at Arcadia in Muskoka."
+>
+  <section>
+    <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+      <Text tag="p" variant="textXS" class="text-base-600 uppercase font-medium">Gallery</Text>
+      <Text tag="h1" variant="display2XL" class="text-base-900 leading-none font-display mt-12">
+        Land and seasons, documented
+      </Text>
+      <Text tag="p" variant="textSM" class="text-base-600 mt-4 leading-relaxed max-w-xl">
+        Visual stories from our regenerative journey at 2061 Muskoka Rd 169 — spring awakening to autumn harvest and winter stillness.
+      </Text>
+    </Wrapper>
+    <Wrapper variant="standard" class="py-12">
+      <div class="flex flex-col gap-y-24">
+        {gallery.map((item) => <GalleryCard item={item} />)}
+      </div>
+    </Wrapper>
+    <MainCta />
+  </section>
+</BaseLayout>

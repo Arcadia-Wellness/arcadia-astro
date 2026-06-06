@@ -1,151 +1,109 @@
 ---
-// Fundations
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Button from "@/components/fundations/elements/Button.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-// Icons
 import Plus from "@/components/fundations/icons/Plus.astro";
-// Sections
 import MainCta from "@/components/ctas/MainCta.astro";
-// FAQ Categories and Questions
+
 const faqCategories = [
   {
     category: "Getting Started",
     questions: [
       {
-        question: "How do I get a quote for my project?",
+        question: "How do I book an experience?",
         answer:
-          "Getting a quote is simple. You can either fill out our online quote request form, call us directly, or schedule a free consultation. We'll discuss your project requirements, visit your property if needed, and provide a detailed, no-obligation estimate within 48 hours.",
+          "Email hello@findarcadia.com or use our contact form. Share your preferred dates, experience type, and group size. We'll respond within 48 hours with availability and preparation details.",
       },
       {
-        question: "What areas do you serve?",
+        question: "Where is Arcadia located?",
         answer:
-          "We primarily serve the greater metropolitan area and surrounding counties within a 50-mile radius. For larger projects, we're happy to discuss working in locations further afield. Contact us to confirm if your location is within our service area.",
+          "Our pilot site is at 2061 Muskoka Rd 169, Gravenhurst, Ontario — approximately two hours north of Toronto in the Muskoka forest region.",
       },
       {
-        question: "Do you offer free consultations?",
+        question: "Do I need prior experience?",
         answer:
-          "Yes, we offer complimentary initial consultations for all projects. During this meeting, we'll discuss your vision, assess the scope of work, answer your questions, and provide guidance on timelines and budgets. There's no obligation to proceed.",
-      },
-    ],
-  },
-  {
-    category: "Project Planning",
-    questions: [
-      {
-        question: "How long will my project take?",
-        answer:
-          "Project timelines vary depending on scope and complexity. A bathroom renovation typically takes 2-4 weeks, a kitchen refit 4-8 weeks, and extensions or loft conversions 8-16 weeks. We'll provide a detailed timeline during the planning phase and keep you updated throughout.",
-      },
-      {
-        question: "Do I need planning permission?",
-        answer:
-          "It depends on the type and scale of work. Many projects fall under permitted development rights and don't require formal planning permission. However, extensions, loft conversions, and certain alterations may need approval. We handle all planning applications and building regulations on your behalf.",
-      },
-      {
-        question: "Can you help with design and architectural plans?",
-        answer:
-          "Absolutely. We work with trusted architects and designers who can help bring your vision to life. Whether you need full architectural drawings, 3D visualizations, or simply design advice, we can coordinate everything as part of our service.",
+          "No prior outdoor, yoga, or meditation experience is required. Our guides meet you where you are with gentle, accessible invitations.",
       },
     ],
   },
   {
-    category: "Costs & Payments",
+    category: "Your Visit",
     questions: [
       {
-        question: "How do your payment terms work?",
+        question: "What should I bring?",
         answer:
-          "We typically work with a staged payment schedule tied to project milestones. A deposit is required to secure your start date, with subsequent payments due at agreed stages throughout the project. Final payment is due upon completion and your satisfaction.",
+          "Comfortable walking shoes, weather-appropriate layers, water, and an open mind. We provide detailed preparation lists upon booking. Bug repellent is recommended in summer.",
       },
       {
-        question: "Do you offer financing options?",
+        question: "How long are experiences?",
         answer:
-          "Yes, we've partnered with reputable finance providers to offer flexible payment plans for larger projects. This allows you to spread the cost over time with competitive interest rates. Visit our financing page or ask during your consultation for more details.",
+          "Most experiences run 2–4 hours. Forest bathing is typically 2–3 hours; permaculture workshops may extend to a full day. Duration is listed on each experience page.",
       },
       {
-        question: "Are your quotes fixed, or can prices change?",
+        question: "Are experiences available in Chinese?",
         answer:
-          "Our quotes are fixed for the scope of work agreed. We pride ourselves on transparency—there are no hidden costs. If you request changes or unforeseen issues arise (like hidden structural problems), we'll discuss any cost implications before proceeding.",
+          "Yes. Many of our guides offer bilingual facilitation. Please mention your language preference when booking.",
       },
     ],
   },
   {
-    category: "During Construction",
+    category: "Practical Details",
     questions: [
       {
-        question: "Can I stay in my home during the work?",
+        question: "What about weather?",
         answer:
-          "In most cases, yes. We take great care to minimize disruption, maintain clean working areas, and secure the site at the end of each day. For major works like full renovations, we'll discuss the best approach to keep you comfortable throughout.",
+          "Experiences run in most weather conditions — rain can deepen the forest bathing experience. In cases of severe weather or safety concerns, we'll reschedule at no charge.",
       },
       {
-        question: "Who will be working on my project?",
+        question: "Is the site accessible?",
         answer:
-          "You'll have a dedicated project manager as your main point of contact. Our team consists of skilled tradespeople—carpenters, electricians, plumbers, and specialists—all vetted, insured, and experienced. We don't use subcontractors without your knowledge.",
+          "Forest paths include uneven terrain. Please contact us to discuss mobility needs — we can recommend experiences suited to your abilities.",
       },
       {
-        question: "How do you handle unexpected problems?",
+        question: "Can I visit with a group?",
         answer:
-          "Construction can sometimes reveal surprises, especially in older properties. If we encounter any issues, we'll document them, explain the situation clearly, and present solutions with associated costs before any additional work begins. You're always in control.",
+          "Yes. We welcome small groups (2–8 people) for corporate wellness, family gatherings, or friends. Contact us for group arrangements.",
       },
     ],
   },
   {
-    category: "Quality & Guarantees",
+    category: "About Our Offerings",
     questions: [
       {
-        question: "What guarantees do you offer?",
+        question: "What types of experiences do you offer?",
         answer:
-          "All our workmanship is guaranteed for a minimum of 2 years. Many materials and installations come with manufacturer warranties extending 5-25 years. We also provide comprehensive documentation and certificates for all regulated work upon completion.",
+          "Our pilot offerings include forest bathing (shinrin-yoku), yoga workshops, traditional tea ceremony, permaculture workshops, and terrarium building — all as day experiences in nature.",
       },
       {
-        question: "Are you insured and certified?",
+        question: "What are demonstration installations?",
         answer:
-          "Yes, we carry full public liability insurance (£5 million) and employer's liability insurance. We're members of recognized trade bodies and hold relevant certifications including Gas Safe, NICEIC, and FENSA registration where applicable.",
-      },
-      {
-        question: "What happens if something goes wrong after completion?",
-        answer:
-          "We stand behind our work. If any issues arise within our guarantee period, simply contact us and we'll address them promptly at no additional cost. We also offer optional maintenance packages for ongoing peace of mind.",
+          "Any tents or structures on site are demonstration installations for permaculture education and outdoor practice spaces — not publicly marketed accommodations.",
       },
     ],
   },
 ];
-// Quick links
+
 const quickLinks = [
-  { label: "Request a Quote", href: "/request-a-quote" },
-  { label: "Our Process", href: "/process" },
-  { label: "Financing Options", href: "/financing-options" },
+  { label: "Our Experiences", href: "/experiences" },
+  { label: "Your Journey", href: "/process" },
   { label: "Contact Us", href: "/contact" },
 ];
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="FAQ — Arcadia 沐然旅修 Visitor Questions"
+  description="Answers to common questions about booking forest bathing, yoga, tea ceremony, and permaculture experiences at Arcadia in Muskoka."
+>
   <section>
     <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
       <div class="max-w-4xl">
-        <Text
-          tag="p"
-          variant="textXS"
-          class="text-base-600 uppercase font-medium"
-        >
-          Support
-        </Text>
-        <Text
-          tag="h1"
-          variant="display2XL"
-          class="text-base-900 leading-none font-display mt-12"
-        >
+        <Text tag="p" variant="textXS" class="text-base-600 uppercase font-medium">Support</Text>
+        <Text tag="h1" variant="display2XL" class="text-base-900 leading-none font-display mt-12">
           Frequently Asked Questions
         </Text>
-        <Text
-          tag="p"
-          variant="textSM"
-          class="leading-relaxed text-balance text-base-600 mt-4"
-        >
-          Find answers to common questions about our services, process, and what
-          to expect when working with us. Can't find what you're looking for?
-          Our team is always happy to help—just get in touch.
+        <Text tag="p" variant="textSM" class="leading-relaxed text-balance text-base-600 mt-4">
+          Practical answers about visiting Arcadia for day wellness experiences in Muskoka forest.
         </Text>
       </div>
     </Wrapper>
@@ -154,49 +112,34 @@ const quickLinks = [
     <Wrapper variant="standard" class="pb-24 pt-8">
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-y-8 lg:gap-x-12">
         <aside class="lg:sticky lg:top-24 h-fit">
-          <Text tag="h2" variant="textLG" class="text-base-900 font-medium">
-            Quick Links
-          </Text>
+          <Text tag="h2" variant="textLG" class="text-base-900 font-medium">Quick Links</Text>
           <ul class="space-y-2 mt-4">
-            {
-              quickLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    class="text-base-600  hover:text-accent-500 transition-colors text-xs flex"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
+            {quickLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-base-600 hover:text-accent-500 transition-colors text-xs flex">
+                  {link.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </aside>
         <div class="lg:col-span-3 space-y-12">
           {
             faqCategories.map((category) => (
               <div>
-                <Text
-                  tag="h2"
-                  variant="textXL"
-                  class="text-base-900  font-display italic"
-                >
+                <Text tag="h2" variant="textXL" class="text-base-900 font-display italic">
                   {category.category}
                 </Text>
                 <div class="divide-y divide-base-100 border-y border-base-100 mt-4">
-                  {category.questions.map((faq, index) => (
+                  {category.questions.map((faq) => (
                     <details class="group py-4">
-                      <summary class="flex cursor-pointer items-center justify-between gap-4 text-base-900  font-medium text-sm list-none">
+                      <summary class="flex cursor-pointer items-center justify-between gap-4 text-base-900 font-medium text-sm list-none">
                         <span>{faq.question}</span>
-                        <span class="shrink-0 text-base-600  group-open:rotate-45 transition-transform duration-300">
+                        <span class="shrink-0 text-base-600 group-open:rotate-45 transition-transform duration-300">
                           <Plus class="size-5" />
                         </span>
                       </summary>
-                      <Text
-                        tag="p"
-                        variant="textSM"
-                        class="mt-4 leading-relaxed text-base-600 "
-                      >
+                      <Text tag="p" variant="textSM" class="mt-4 leading-relaxed text-base-600">
                         {faq.answer}
                       </Text>
                     </details>
@@ -207,20 +150,9 @@ const quickLinks = [
           }
         </div>
         <aside class="lg:sticky lg:top-24 h-fit">
-          <Text tag="h2" variant="textLG" class="text-base-900 font-medium">
-            Still have questions?
-          </Text>
-          <p class="text-xs text-base-600 mt-4 leading-relaxed">
-            Can't find the answer you're looking for? Our friendly team is here
-            to help.
-          </p>
-          <Button
-            variant="secondary"
-            href="/contact"
-            class="mt-4"
-            size="sm"
-            text="Get in Touch"
-          />
+          <Text tag="h2" variant="textLG" class="text-base-900 font-medium">Still have questions?</Text>
+          <p class="text-xs text-base-600 mt-4 leading-relaxed">We're happy to help — reach out anytime.</p>
+          <Button variant="secondary" isLink href="/contact" class="mt-4" size="sm">Get in Touch</Button>
         </aside>
       </div>
     </Wrapper>

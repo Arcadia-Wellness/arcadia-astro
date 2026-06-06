@@ -11,6 +11,9 @@ season: ["spring", "summer", "autumn"]
 duration: "Half-day or full-day"
 groupSize: "4-12 people"
 tags: ["permaculture", "regenerative-agriculture", "education", "hands-on"]
+image:
+  url: ../../images/assets/cta.png
+  alt: "Permaculture demonstration garden in Muskoka"
 ---
 
 ## The Practice

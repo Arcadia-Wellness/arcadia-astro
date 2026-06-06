@@ -88,18 +88,13 @@ Defined in `src/styles/global.css` under `@theme`.
 | Navigation | Switzer | Medium, uppercase | `font-medium text-xs uppercase tracking-wide` |
 | Metadata | Switzer | Normal | `text-xs text-base-600` |
 
-### Font Loading (TODO)
+### Font Loading
 
-Fonts are referenced but **not yet loaded** in `<head>`. To implement:
-```html
-<!-- EB Garamond (EN display) -->
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+Fonts are loaded in `src/components/fundations/head/Fonts.astro`:
 
-<!-- LXGW WenKai (ZH display + body) — hosted on CDN -->
-<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
-
-<!-- Switzer — self-host from atipotype.com or use font-face -->
-```
+- **Switzer** — Fontshare CDN (body/UI)
+- **EB Garamond** — Google Fonts (EN display)
+- **LXGW WenKai** — jsDelivr CDN (ZH display + body fallback)
 
 ### Chinese Typography Notes
 
@@ -146,7 +141,7 @@ Standardized typography via `<Text>`:
 
 ### Navigation
 
-- Fixed top nav (`fixed w-full top-0 z-50 bg-white`)
+- Fixed top nav (`fixed w-full top-0 z-50 bg-base-50`)
 - Full-screen overlay menu (MegaMenu slides down with `translate-y`)
 - Burger icon toggle (no hamburger text)
 - Clean: logo left, contact center, burger right

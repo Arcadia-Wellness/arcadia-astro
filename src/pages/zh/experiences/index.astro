@@ -1,17 +1,32 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import ServiceCard from "@/components/services/ServiceCard.astro";
+import MainCta from "@/components/ctas/MainCta.astro";
+import { getCollection } from "astro:content";
+
+const allExperiences = await getCollection("experiences");
+allExperiences.sort((a, b) => a.data.title.localeCompare(b.data.title));
 ---
-<BaseLayout>
+
+<BaseLayout lang="zh" title="体验项目 — 沐然旅修">
   <section>
-    <Wrapper variant="standard" class="pt-62 pb-12">
-      <Text tag="h1" variant="display2XL" class="text-base-900 tracking-tighter leading-none font-display">
-        体验项目
+    <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+      <Text tag="h1" variant="display2XL" class="text-base-900 leading-none font-zh-display mt-12 tracking-tight">
+        马斯科卡森林中的康养体验
       </Text>
-      <Text tag="p" variant="textBase" class="text-base-600 mt-8 max-w-xl leading-relaxed">
-        从森林浴到茶道，从永续农业到生态缸制作——每一项体验都是一次与自然对话的旅程。
+      <Text tag="p" variant="textSM" class="leading-relaxed text-base-600 mt-4 max-w-xl">
+        森林浴、瑜伽、茶道、永续农业与生态缸——每项体验邀请您放慢脚步，在自然中重新连接。
       </Text>
     </Wrapper>
+    <Wrapper variant="standard" class="py-12">
+      <div class="flex flex-col gap-y-24">
+        {allExperiences.map((experience) => (
+          <ServiceCard experience={experience} locale="zh" />
+        ))}
+      </div>
+    </Wrapper>
+    <MainCta locale="zh" />
   </section>
 </BaseLayout>

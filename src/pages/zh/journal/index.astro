@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import BlogCard from "@/components/blog/BlogCard.astro";
+import MainCta from "@/components/ctas/MainCta.astro";
+import { getCollection } from "astro:content";
+
+const posts = await getCollection("journal");
+posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout lang="zh" title="日志 — 沐然旅修季节观察">
+  <section>
+    <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+      <Text tag="h1" variant="display2XL" class="text-base-900 leading-none font-zh-display mt-12 tracking-tight">
+        季节观察
+      </Text>
+    </Wrapper>
+    <Wrapper variant="standard" class="py-12">
+      <div class="grid gap-8 md:grid-cols-2">
+        {posts.map((post) => <BlogCard post={post} locale="zh" />)}
+      </div>
+    </Wrapper>
+    <MainCta locale="zh" />
+  </section>
+</BaseLayout>

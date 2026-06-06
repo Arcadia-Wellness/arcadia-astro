@@ -85,17 +85,25 @@ src/
 3. **No cold whites**: Base palette is warm cream, never pure white backgrounds
 4. **Photography**: Nature, macro textures, soft light, seasonal variation
 5. **Gentle animations**: Slow, organic transitions (parallax, fade) — never jarring
-6. **Font loading**: EB Garamond + LXGW WenKai need to be loaded via font import (not yet configured in BaseLayout head)
+5. **Font loading**: Switzer, EB Garamond, and LXGW WenKai loaded via `Fonts.astro`
 
 ## Future Work
 
-- [ ] Add font imports to BaseLayout (Google Fonts or self-hosted)
-- [ ] Build Gallery page and components (adapt ProjectsLayout)
-- [ ] Build Journal page and components (adapt BlogLayout)
-- [ ] Create language switcher component
+- [x] Add font imports (Switzer, EB Garamond, LXGW WenKai)
+- [x] Build Gallery page and components
+- [x] Build Journal page and components
+- [x] Create language switcher component
 - [ ] Replace demo images with Muskoka/nature photography
-- [ ] Write full About page content (EN + ZH)
+- [x] Write full About page content (EN + ZH)
 - [ ] Add WeChat QR code to contact page
 - [ ] Configure newsletter/mailing list integration
-- [ ] Add structured data (JSON-LD) for local business + experiences
-- [ ] Process brand PDFs when PDF reader becomes available
+- [x] Add structured data (JSON-LD) for local business
+- [x] Migrate away from `bg-white` / `text-black` toward warm `base-*` tokens
+- [ ] Process brand PDFs when added to `docs/brand/`
+
+## Pre-deploy Checklist
+
+1. Run `npm run check:zoning` — no forbidden lodging language
+2. Run `bun run build` — clean production build
+3. Verify warm `base-*` tokens (no `bg-white` / `text-black`)
+4. Populate bilingual fields for new content

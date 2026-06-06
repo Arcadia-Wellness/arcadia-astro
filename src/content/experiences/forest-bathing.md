@@ -12,6 +12,9 @@ season: ["spring", "summer", "autumn"]
 duration: "2-3 hours"
 groupSize: "2-8 people"
 tags: ["nature-therapy", "mindfulness", "shinrin-yoku"]
+image:
+  url: ../../images/assets/hero.png
+  alt: "Guided forest bathing in Muskoka ancient forest"
 ---
 
 ## The Practice

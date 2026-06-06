@@ -1,15 +1,21 @@
 ---
-title: Building Codes & Compliance
-description: Compliance with building codes and regulations.
+title: Land Use & Compliance
+description: Land use and regulatory compliance for Arcadia pilot site
 pubDate: 2026-01-01
 ---
 
+# Land Use & Compliance
 
-Rosewood Construction ensures every project is completed in full compliance with all applicable building codes and regulations, including:
+Arcadia operates at 2061 Muskoka Rd 169, Gravenhurst, Ontario in compliance with local zoning regulations.
 
-- California Building Code (CBC)
-- Local city and county ordinances
-- ADA (Americans with Disabilities Act) requirements
-- Environmental and energy efficiency standards
+## Public Offerings
 
-We handle all permitting, schedule required inspections, and coordinate with local authorities to guarantee your project is safe, legal, and up to code. Our team stays informed of code updates and best practices to deliver compliant, high-quality results.
+Our publicly marketed offerings are **day wellness experiences** — workshops, guided practice, and education. We do not publicly advertise lodging, accommodation, or overnight services.
+
+## Site Features
+
+Tents and structures on site serve as demonstration installations for permaculture education and outdoor practice spaces.
+
+## Regulatory Contact
+
+For compliance inquiries, contact hello@findarcadia.com.

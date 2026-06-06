@@ -1,19 +1,22 @@
 ---
-// Assets
 import { Image } from "astro:assets";
-// Images
-import img1 from "@/images/projects/kitchen/after.png";
-import img2 from "@/images/projects/loft/after.png";
-import img3 from "@/images/projects/bathroom/after.png";
-
-const images = [
-  { src: img1, alt: "Kitchen After" },
-  { src: img2, alt: "Loft After" },
-  { src: img3, alt: "Bathroom After" },
-];
-// fundations
+import HeroImage from "@/images/assets/hero.png";
+import CtaImage from "@/images/assets/cta.png";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+
+const images = [
+  { src: HeroImage, alt: "Forest path" },
+  { src: CtaImage, alt: "Tea ceremony pavilion" },
+  { src: HeroImage, alt: "Garden cultivation" },
+];
 ---
 
 <section>
@@ -22,31 +25,31 @@ import Wrapper from "@/components/fundations/containers/Wrapper.astro";
       <Text
         tag="h2"
         variant="displayMD"
-        class="text-base-900 font-display tracking-tight text-balance lg:col-span-4"
+        class:list={[
+          "text-base-900 tracking-tight text-balance lg:col-span-4",
+          locale === "zh" ? "font-zh-display" : "font-display",
+        ]}
       >
-        Built on a foundation of trust and excellence.
+        {locale === "zh" ? "建立在再生、文化与社区之上。" : "Built on regeneration, culture, and community."}
       </Text>
       <div class="lg:col-span-8 lg:columns-3">
         <Text tag="p" variant="textSM" class="text-base-600 leading-relaxed">
-          We believe in doing things right the first time. Our attention to
-          detail ensures finishes that stand the test of time, while our
-          commitment to transparency means no hidden costs or surprises—just
-          open communication at every stage. We respect your time and home by
-          showing up as promised, maintaining a clean workspace, and finishing
-          on schedule. All of this is underpinned by our dedication to
-          eco-friendly practices, using sustainable materials and
-          energy-efficient solutions whenever possible.
+          {
+            locale === "zh"
+              ? "沐然旅修融合东西方康养传统——中国茶道与加拿大荒野、森林疗法与永续农业。我们相信教育不应说教，而应在实践中自然发生。每项体验都让您带着真实的技能与更深的自然连接离开。"
+              : "Arcadia harmonizes East-West wellness traditions — Chinese tea ceremony with Canadian wilderness, forest therapy with permaculture. We believe education happens naturally through practice, not lecture. Every experience leaves you with real skills and a deeper connection to the natural world."
+          }
         </Text>
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 mt-12">
       {
         images.map((image) => (
-          <div class="aspect-square overflow-hidden relative group ">
+          <div class="aspect-square overflow-hidden relative group">
             <Image
               src={image.src}
               alt={image.alt}
-              class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              class="absolute inset-0 w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
             />
           </div>
         ))

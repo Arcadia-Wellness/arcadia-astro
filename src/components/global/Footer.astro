@@ -1,44 +1,44 @@
 ---
 import Logo from "@/components/assets/Logo.astro";
 import BigLogo from "@/components/assets/BigLogo.astro";
-// Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-// Content
 import { getCollection } from "astro:content";
+import { pickLocalized, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
 const experiences = await getCollection("experiences");
+const prefix = locale === "zh" ? "/zh" : "";
+
 const footerLinks = [
   {
-    title: "Experiences",
+    title: locale === "zh" ? "体验" : "Experiences",
     links: experiences.slice(0, 5).map((exp) => ({
-      label: exp.data.title,
-      href: `/experiences/${exp.id}`,
+      label: pickLocalized(locale, exp.data.title, exp.data.titleZh) ?? exp.data.title,
+      href: `${prefix}/experiences/${exp.id}`,
     })),
   },
   {
-    title: "Arcadia",
+    title: locale === "zh" ? "沐然" : "Arcadia",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Your Journey", href: "/process" },
-      { label: "Gallery", href: "/gallery" },
-      { label: "Journal", href: "/journal" },
-      { label: "FAQ", href: "/faq" },
+      { label: locale === "zh" ? "关于" : "About", href: `${prefix}/about` },
+      { label: locale === "zh" ? "您的旅程" : "Your Journey", href: `${prefix}/process` },
+      { label: locale === "zh" ? "影像" : "Gallery", href: `${prefix}/gallery` },
+      { label: locale === "zh" ? "日志" : "Journal", href: `${prefix}/journal` },
+      { label: locale === "zh" ? "常见问题" : "FAQ", href: `${prefix}/faq` },
     ],
   },
   {
-    title: "Connect",
+    title: locale === "zh" ? "联系" : "Connect",
     links: [
       { label: "WeChat", href: "#" },
       { label: "Instagram", href: "#" },
-      { label: "Xiaohongshu", href: "#" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Language",
-    links: [
-      { label: "English", href: "/" },
-      { label: "中文", href: "/zh" },
+      { label: locale === "zh" ? "小红书" : "Xiaohongshu", href: "#" },
+      { label: locale === "zh" ? "联系" : "Contact", href: `${prefix}/contact` },
     ],
   },
 ];
@@ -48,29 +48,20 @@ const footerLinks = [
   <Wrapper variant="standard" class="py-12">
     <div class="overflow-hidden border-t border-base-100 pt-12">
       <div class="grid grid-cols-1 gap-y-24 lg:grid-cols-4">
-        <a href="/" aria-label="Home" class="focus:outline-none">
+        <a href={prefix || "/"} aria-label="Home" class="focus:outline-none">
           <Logo class="h-8 text-base-900" />
         </a>
-        <div
-          class="grid grid-cols-1: sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-12 gap-y-12 lg:max-w-xl lg:col-span-3 lg:ml-auto"
-        >
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-12 gap-y-12 lg:max-w-xl lg:col-span-3 lg:ml-auto">
           {
             footerLinks.map((section) => (
               <div>
-                <Text
-                  tag="h3"
-                  variant="textXS"
-                  class="text-base-900 uppercase font-medium"
-                >
+                <Text tag="h3" variant="textXS" class="text-base-900 uppercase font-medium">
                   {section.title}
                 </Text>
                 <ul class="flex flex-col gap-1 lg:gap-2 mt-4">
                   {section.links.map((link) => (
                     <li>
-                      <a
-                        href={link.href}
-                        class="text-base-600  hover:text-base-500 transition-colors duration-300 text-xs  line-clamp-1 block"
-                      >
+                      <a href={link.href} class="text-base-600 hover:text-accent-500 transition-colors duration-300 text-xs line-clamp-1 block">
                         {link.label}
                       </a>
                     </li>
@@ -81,14 +72,10 @@ const footerLinks = [
           }
         </div>
       </div>
-      <BigLogo class="text-base-900 shadow mt-24" />
+      <BigLogo class="text-base-900 mt-24" />
     </div>
-    <Text
-      tag="span"
-      variant="textXS"
-      class="text-base-600 mt-4 flex justify-end"
-    >
-      © {new Date().getFullYear()} Arcadia 沐然旅修. All rights reserved.
+    <Text tag="span" variant="textXS" class="text-base-600 mt-4 flex justify-end">
+      © {new Date().getFullYear()} Arcadia 沐然旅修. {locale === "zh" ? "保留所有权利。" : "All rights reserved."}
     </Text>
   </Wrapper>
 </footer>

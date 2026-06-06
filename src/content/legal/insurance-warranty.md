@@ -1,21 +1,21 @@
 ---
-title: Insurance & Warranty Information
-description: Details about our insurance and warranty policies.
+title: Insurance & Experience Policies
+description: Insurance and experience policies for Arcadia participants
 pubDate: 2026-01-01
 ---
 
+# Insurance & Experience Policies
 
+Arcadia maintains liability insurance appropriate for guided outdoor wellness experiences.
 
-At Rosewood Construction, your protection and satisfaction are our priorities. We carry comprehensive insurance policies, including:
+## What's Covered
 
-- $2,000,000 General Liability Insurance
-- Workers’ Compensation Insurance for all employees
-- Property Damage and Equipment Insurance
+Our policies cover guided day experiences conducted by certified staff on our pilot site, including forest bathing, yoga, tea ceremony, permaculture workshops, and terrarium building.
 
-Every project is backed by our warranty program:
+## Participant Acknowledgment
 
-- 2-year workmanship warranty on all labor
-- Manufacturer warranties on all installed products
-- Optional extended warranty plans for select services
+By booking, participants acknowledge that outdoor experiences involve natural terrain and weather. Guides assess conditions daily and may modify or reschedule activities for safety.
 
-For insurance certificates or warranty details, please contact our office at (555) 123-4567 or info@rosewoodbuild.com.
+## Questions
+
+Contact hello@findarcadia.com for documentation requests.

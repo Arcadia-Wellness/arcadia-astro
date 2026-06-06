@@ -1,17 +1,18 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Text from "@/components/fundations/elements/Text.astro";
+import Hero from "@/components/about/Hero.astro";
+import Mission from "@/components/about/Mission.astro";
+import Values from "@/components/about/Values.astro";
+import MainCta from "@/components/ctas/MainCta.astro";
 ---
-<BaseLayout>
-  <section>
-    <Wrapper variant="standard" class="pt-62 pb-12">
-      <Text tag="h1" variant="display2XL" class="text-base-900 tracking-tighter leading-none font-display">
-        关于沐然旅修
-      </Text>
-      <Text tag="p" variant="textBase" class="text-base-600 mt-8 max-w-xl leading-relaxed">
-        沐然旅修致力于创建再生性的生态健康圣地。我们相信，真正的健康来自人与土地的共生关系——修复土地的同时，也修复我们自身。
-      </Text>
-    </Wrapper>
-  </section>
+
+<BaseLayout
+  lang="zh"
+  title="关于沐然旅修 — 再生康养体验中心"
+  description="了解沐然旅修如何通过森林浴、永续农业和正念修习，在马斯科卡修复土地与人心。"
+>
+  <Hero locale="zh" />
+  <Mission locale="zh" />
+  <Values locale="zh" />
+  <MainCta locale="zh" />
 </BaseLayout>

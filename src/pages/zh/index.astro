@@ -1,17 +1,22 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Text from "@/components/fundations/elements/Text.astro";
+import Hero from "@/components/landing/Hero.astro";
+import Intro from "@/components/landing/Intro.astro";
+import ServicePreview from "@/components/landing/ServicePreview.astro";
+import ProjectPreview from "@/components/landing/ProjectPreview.astro";
+import MainCta from "@/components/ctas/MainCta.astro";
+import Testimonials from "@/components/landing/Testimonials.astro";
 ---
-<BaseLayout>
-  <section>
-    <Wrapper variant="standard" class="pt-62 pb-12">
-      <Text tag="h1" variant="display2XL" class="text-base-900 uppercase tracking-tighter leading-none font-display">
-        沐然旅修
-      </Text>
-      <Text tag="p" variant="textBase" class="text-base-600 mt-8 max-w-xl">
-        在自然的怀抱中，重新发现身心的和谐。通过森林浴、永续农业和正念修习，我们修复土地，也修复行走其上的人。
-      </Text>
-    </Wrapper>
-  </section>
+
+<BaseLayout
+  lang="zh"
+  title="沐然旅修 — 马斯科卡再生康养体验"
+  description="森林浴、瑜伽、茶道、永续农业与生态缸工作坊。距多伦多两小时，在马斯科卡原始森林中重新与自然连接。"
+>
+  <Hero locale="zh" />
+  <Intro locale="zh" />
+  <ServicePreview locale="zh" />
+  <ProjectPreview locale="zh" />
+  <MainCta locale="zh" />
+  <Testimonials locale="zh" />
 </BaseLayout>

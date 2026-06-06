@@ -1,60 +1,55 @@
 ---
-// Assets
 import { Image } from "astro:assets";
 import CtaImage from "@/images/assets/cta.png";
-// Fundations
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
-import Button from "@/components/fundations/elements/Button.astro";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+const contactHref = locale === "zh" ? "/zh/contact" : "/contact";
 ---
 
 <section>
   <Wrapper variant="standard" class="py-12 lg:py-24">
     <div class="bg-base-950 flex flex-col lg:flex-row">
       <div class="lg:w-2/3 p-8 lg:p-20">
-        <Text
-          tag="p"
-          variant="textXS"
-          class="text-base-300 uppercase font-medium"
-        >
-          we are here for you
+        <Text tag="p" variant="textXS" class="text-base-300 uppercase font-medium">
+          {locale === "zh" ? "我们在此等候" : "We are here for you"}
         </Text>
         <Text
           tag="h2"
           variant="display2XL"
-          class="text-white font-display tracking-tight text-balance mt-12"
+          class:list={[
+            "text-white tracking-tight text-balance mt-12",
+            locale === "zh" ? "font-zh-display" : "font-display",
+          ]}
         >
-          Ready to start your renovation?
+          {locale === "zh" ? "准备好开始您的旅程了吗？" : "Ready to begin your journey?"}
         </Text>
-        <Text
-          tag="p"
-          variant="textBase"
-          class="text-base-300 leading-relaxed mt-4 max-w-xl text-balance"
-        >
-          Let’s bring your space to life with craftsmanship, clarity, and care.
-          Whether it’s a full remodel or a custom home build, Rosewood makes the
-          process smooth, transparent, and beautifully executed.
+        <Text tag="p" variant="textBase" class="text-base-300 leading-relaxed mt-4 max-w-xl text-balance">
+          {
+            locale === "zh"
+              ? "无论是森林浴、茶道还是永续农业工作坊，我们都将以温和、专注的方式，邀请您在马斯科卡的森林中重新发现身心的和谐。"
+              : "Whether forest bathing, tea ceremony, or permaculture workshop — we invite you to rediscover harmony in Muskoka's forest, with gentle presence and care."
+          }
         </Text>
         <div class="space-y-1 mt-12">
-          <a
-            href="/free-quote"
-            class="w-fit text-white block hover:text-base-500 duration-300"
-          >
-            Request free Quote
+          <a href={contactHref} class="w-fit text-white block hover:text-accent-300 duration-300">
+            {locale === "zh" ? "联系我们" : "Contact us"}
           </a>
-
-          <a
-            href="/contact"
-            class="w-fit text-white block hover:text-base-500 duration-300"
-          >
-            Contact us
+          <a href={locale === "zh" ? "/zh/experiences" : "/experiences"} class="w-fit text-white block hover:text-accent-300 duration-300">
+            {locale === "zh" ? "探索体验" : "Explore experiences"}
           </a>
         </div>
       </div>
       <Image
         src={CtaImage}
-        alt="Rosewood Home Improvement"
-        class="aspect-4/3 order-first object-cover object-bottom lg:order-last w-full lg:w-1/3"
+        alt="Outdoor practice space at Arcadia"
+        class="aspect-4/3 order-first object-cover object-bottom lg:order-last w-full lg:w-1/3 grayscale hover:grayscale-0 transition-all duration-500 ease-in-out"
       />
     </div>
   </Wrapper>

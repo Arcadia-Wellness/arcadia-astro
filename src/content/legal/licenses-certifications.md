@@ -1,17 +1,18 @@
 ---
-title: Licenses & Certifications
-description: Information about our licenses and certifications.
+title: Certifications & Training
+description: Staff certifications for Arcadia guided experiences
 pubDate: 2026-01-01
 ---
 
+# Certifications & Training
 
+Arcadia guides maintain certifications relevant to their practice areas:
 
-Rosewood Construction holds the following licenses and certifications, ensuring our clients receive the highest quality and safest service:
+- **Forest Bathing**: Certified forest therapy guides
+- **Yoga**: Registered yoga instructors
+- **Tea Ceremony**: Trained gongfu cha practitioners
+- **Permaculture**: Permaculture design certificate holders
 
-- General Contractor License (State of California, License #CA987654)
-- OSHA 30-Hour Construction Safety Certification
-- EPA Lead-Safe Certified Firm
-- Certified Green Building Professional (Build It Green)
-- City of Los Angeles Business License
+Staff receive ongoing training in first aid, ecological ethics, and bilingual facilitation where applicable.
 
-We maintain all required local and state licenses, and our team regularly updates certifications to stay current with industry standards. Documentation is available upon request.
+Documentation available upon request at hello@findarcadia.com.

@@ -11,6 +11,9 @@ season: ["all"]
 duration: "2-3 hours"
 groupSize: "2-8 people"
 tags: ["biophilic-design", "terrarium", "aquarium", "craft", "ecosystem"]
+image:
+  url: ../../images/assets/hero.png
+  alt: "Terrarium building workshop with living ecosystems"
 ---
 
 ## The Practice

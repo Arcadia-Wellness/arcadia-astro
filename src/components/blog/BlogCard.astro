@@ -1,36 +1,34 @@
 ---
-// Assets
+import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-// Fundations
 import Text from "@/components/fundations/elements/Text.astro";
-// Content
-const { title, description, url, image } = {
-  url: "/blog/posts/" + Astro.props.post.slug,
-  title: Astro.props.post.data.title,
-  description: Astro.props.post.data.description,
-  image: Astro.props.post.data.image.url,
-};
+import { pickLocalized, type Locale } from "@/lib/i18n";
+
+interface Props {
+  post: CollectionEntry<"journal">;
+  locale?: Locale;
+}
+
+const { post, locale = "en" } = Astro.props as Props;
+const title =
+  pickLocalized(locale, post.data.title, post.data.titleZh) ?? post.data.title;
+const description =
+  pickLocalized(locale, post.data.description, post.data.descriptionZh) ??
+  post.data.description;
+const url = locale === "zh" ? `/zh/journal/${post.id}` : `/journal/${post.id}`;
 ---
 
 <article class="relative flex flex-col group">
-  <a
-    href={url}
-    title={`Read more: ${title}`}
-    aria-label={`Read blog post: ${title}`}
-    class="absolute inset-0 z-10"></a>
+  <a href={url} title={`Read more: ${title}`} aria-label={`Read journal post: ${title}`} class="absolute inset-0 z-10"></a>
   <Image
-    src={image}
-    alt={title}
+    src={post.data.image.url}
+    alt={post.data.image.alt || title}
     width={1000}
-    height={100}
-    class="object-cover object-center w-full aspect-4/3"
+    height={750}
+    class="object-cover object-center w-full aspect-4/3 grayscale hover:grayscale-0 transition-all duration-500 ease-in-out"
   />
   <div class="mt-4">
-    <Text tag="h3" variant="displaySM" class="font-display text-base-900"
-      >{title}</Text
-    >
-    <Text tag="p" variant="textSM" class="text-base-600 mt-2 text-balance"
-      >{description}</Text
-    >
+    <Text tag="h3" variant="displaySM" class="font-display text-base-900">{title}</Text>
+    <Text tag="p" variant="textSM" class="text-base-600 mt-2 text-balance">{description}</Text>
   </div>
 </article>

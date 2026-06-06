@@ -1,35 +1,41 @@
 ---
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
 ---
 
 <section>
   <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
     <div class="max-w-4xl">
-      <Text
-        tag="p"
-        variant="textXS"
-        class="text-base-600 uppercase font-medium"
-      >
-        Our process
+      <Text tag="p" variant="textXS" class="text-base-600 uppercase font-medium">
+        {locale === "zh" ? "您的旅程" : "Your journey"}
       </Text>
-
       <Text
         tag="h1"
         variant="display2XL"
-        class="text-base-900 leading-none font-display mt-12"
+        class:list={[
+          "text-base-900 leading-none mt-12",
+          locale === "zh" ? "font-zh-display tracking-tight" : "font-display",
+        ]}
       >
-        From vision to reality — a journey built on transparency and trust.
+        {
+          locale === "zh"
+            ? "从抵达至离开——一次从容的自然之旅"
+            : "From arrival to departure — an unhurried journey in nature"
+        }
       </Text>
-      <Text
-        tag="p"
-        variant="textSM"
-        class="leading-relaxed text-balance text-base-600 mt-4"
-      >
-        Every great project starts with a conversation. We've refined our
-        process over 15 years to ensure a smooth, stress-free experience from
-        your first call to the final walkthrough. Here's how we bring your
-        vision to life.
+      <Text tag="p" variant="textSM" class="leading-relaxed text-balance text-base-600 mt-4">
+        {
+          locale === "zh"
+            ? "每项体验都是一日或半日的引导式修习。我们精心设计了从欢迎、沉浸到分享的完整流程，让您在森林的怀抱中，以从容的节奏重新连接自己。"
+            : "Each experience is a guided day or half-day practice. We've designed a complete flow — from welcome to immersion to sharing — so you reconnect with yourself at nature's pace."
+        }
       </Text>
     </div>
   </Wrapper>

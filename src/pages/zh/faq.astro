@@ -1,0 +1,90 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Text from "@/components/fundations/elements/Text.astro";
+import Button from "@/components/fundations/elements/Button.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+import Plus from "@/components/fundations/icons/Plus.astro";
+import MainCta from "@/components/ctas/MainCta.astro";
+
+const faqCategories = [
+  {
+    category: "开始了解",
+    questions: [
+      {
+        question: "如何预约体验？",
+        answer: "发送邮件至 hello@findarcadia.com 或使用联系表单。告知 preferred 日期、体验类型与人数，我们将在 48 小时内回复。",
+      },
+      {
+        question: "沐然在哪里？",
+        answer: "试点地点位于安大略省 Gravenhurst，2061 Muskoka Rd 169，距多伦多北约两小时，坐落于马斯科卡森林区域。",
+      },
+      {
+        question: "需要经验吗？",
+        answer: "不需要任何户外、瑜伽或冥想经验。引导师会以温和、包容的方式邀请您参与。",
+      },
+    ],
+  },
+  {
+    category: "到访须知",
+    questions: [
+      {
+        question: "需要带什么？",
+        answer: "舒适的步行鞋、适合天气的层次穿着、水和开放的心态。预订后我们将发送详细准备清单。",
+      },
+      {
+        question: "体验时长？",
+        answer: "大多数体验为 2–4 小时。森林浴通常 2–3 小时；永续农业工作坊可能为全天。",
+      },
+    ],
+  },
+];
+
+const quickLinks = [
+  { label: "体验项目", href: "/zh/experiences" },
+  { label: "您的旅程", href: "/zh/process" },
+  { label: "联系我们", href: "/zh/contact" },
+];
+---
+
+<BaseLayout lang="zh" title="常见问题 — 沐然旅修">
+  <section>
+    <Wrapper variant="standard" class="pt-62 pb-12 border-b border-base-100">
+      <Text tag="h1" variant="display2XL" class="text-base-900 leading-none font-zh-display mt-12 tracking-tight">常见问题</Text>
+    </Wrapper>
+  </section>
+  <section>
+    <Wrapper variant="standard" class="pb-24 pt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-y-8 lg:gap-x-12">
+        <aside class="lg:sticky lg:top-24 h-fit">
+          <ul class="space-y-2">
+            {quickLinks.map((link) => (
+              <li><a href={link.href} class="text-base-600 hover:text-accent-500 text-xs">{link.label}</a></li>
+            ))}
+          </ul>
+        </aside>
+        <div class="lg:col-span-3 space-y-12">
+          {faqCategories.map((category) => (
+            <div>
+              <Text tag="h2" variant="textXL" class="text-base-900 font-zh-display">{category.category}</Text>
+              <div class="divide-y divide-base-100 border-y border-base-100 mt-4">
+                {category.questions.map((faq) => (
+                  <details class="group py-4">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 text-base-900 font-medium text-sm list-none">
+                      <span>{faq.question}</span>
+                      <Plus class="size-5" />
+                    </summary>
+                    <Text tag="p" variant="textSM" class="mt-4 leading-relaxed text-base-600">{faq.answer}</Text>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <aside>
+          <Button variant="secondary" isLink href="/zh/contact" size="sm" class="mt-4">联系我们</Button>
+        </aside>
+      </div>
+    </Wrapper>
+  </section>
+  <MainCta locale="zh" />
+</BaseLayout>

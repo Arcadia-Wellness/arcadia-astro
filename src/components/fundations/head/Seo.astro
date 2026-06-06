@@ -1,31 +1,44 @@
 ---
 import { AstroSeo } from "@astrolib/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  locale?: "en" | "zh";
+}
+
+const props = Astro.props;
 ---
 
 <AstroSeo
-  title="Your Page Title"
-  description="A detailed description of your page content."
-  canonical="https://yourwebsite.com/current-page"
+  title={props.title ?? "Arcadia 沐然旅修 — Regenerative Wellness in Muskoka"}
+  description={props.description ?? "Forest bathing, yoga, tea ceremony, permaculture, and terrarium workshops in Muskoka's regenerative wellness sanctuary."}
+  canonical={props.canonical ?? Astro.url.href}
   openGraph={{
-    url: "https://yourwebsite.com/current-page",
-    title: "Your Page Title",
-    description: "A detailed description of your page content.",
-    images: [
-      {
-        url: "https://yourwebsite.com/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Open Graph Image Alt",
-        type: "image/jpeg",
-      },
-    ],
-    site_name: "Your Site Name",
+    url: props.canonical ?? Astro.url.href,
+    title: props.title ?? "Arcadia 沐然旅修",
+    description: props.description ?? "Regenerative wellness experiences in Muskoka forest.",
+    images: [{ url: props.ogImage ?? "https://findarcadia.com/og-image.jpg", width: 1200, height: 630, alt: "Arcadia 沐然旅修", type: "image/jpeg" }],
+    site_name: "Arcadia 沐然旅修",
     type: "website",
-    locale: "en_US",
+    locale: props.locale === "zh" ? "zh_CN" : "en_US",
   }}
-  twitter={{
-    handle: "@yourhandle",
-    site: "@yourwebsite",
-    cardType: "summary_large_image",
-  }}
+  twitter={{ handle: "@findarcadia", site: "@findarcadia", cardType: "summary_large_image" }}
 />
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Arcadia 沐然旅修",
+  url: "https://findarcadia.com",
+  email: "hello@findarcadia.com",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "2061 Muskoka Rd 169",
+    addressLocality: "Gravenhurst",
+    addressRegion: "ON",
+    addressCountry: "CA",
+  },
+})} />

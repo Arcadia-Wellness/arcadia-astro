@@ -2,108 +2,94 @@
 import { Image } from "astro:assets";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import Text from "@/components/fundations/elements/Text.astro";
-// Images
-import gardenAfter from "@/images/projects/garden/after.png";
-import bathroomAfter from "@/images/projects/bathroom/after.png";
-import loftAfter from "@/images/projects/loft/after.png";
-const stats = [
-  {
-    value: "15+",
-    label: "Years of Experience",
-  },
-  {
-    value: "40+",
-    label: "Projects Completed",
-  },
-  {
-    value: "100%",
-    label: "Client Satisfaction",
-  },
-];
+import HeroImage from "@/images/assets/hero.png";
+import CtaImage from "@/images/assets/cta.png";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props as Props;
+
+const stats =
+  locale === "zh"
+    ? [
+        { value: "5", label: "核心体验项目" },
+        { value: "2061", label: "马斯科卡试点地址" },
+        { value: "2hr", label: "距多伦多车程" },
+      ]
+    : [
+        { value: "5", label: "Core Experiences" },
+        { value: "2061", label: "Muskoka Pilot Site" },
+        { value: "2hr", label: "From Toronto" },
+      ];
 ---
 
 <section>
   <Wrapper variant="standard" class="py-12 lg:py-24">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
-      <div
-        class="grid grid-cols-1 lg:grid-cols-2 order-last lg:order-first gap-2 lg:col-span-2"
-      >
+      <div class="grid grid-cols-1 lg:grid-cols-2 order-last lg:order-first gap-2 lg:col-span-2">
         <Image
-          src={gardenAfter}
-          alt="Garden renovation"
-          width="800"
-          height="800"
+          src={HeroImage}
+          alt="Forest canopy in Muskoka"
+          width={800}
+          height={800}
           loading="eager"
-          decoding="async"
-          aria-hidden="true"
-          class="size-full object-cover aspect-4/3 lg:aspect-3/4 col-span-1 lg:object-right"
+          class="size-full object-cover aspect-4/3 lg:aspect-3/4 col-span-1 grayscale hover:grayscale-0 transition-all duration-500 ease-in-out"
         />
         <div class="col-span-1 hidden lg:flex flex-col gap-2">
           <Image
-            src={bathroomAfter}
-            alt="Bathroom renovation"
-            width="800"
-            height="500"
+            src={CtaImage}
+            alt="Outdoor practice pavilion"
+            width={800}
+            height={500}
             loading="eager"
-            decoding="async"
-            aria-hidden="true"
-            class="size-full object-cover aspect-square"
+            class="size-full object-cover aspect-square grayscale hover:grayscale-0 transition-all duration-500 ease-in-out"
           />
           <Image
-            src={loftAfter}
-            alt="Loft conversion"
-            width="800"
-            height="500"
+            src={HeroImage}
+            alt="Permaculture demonstration garden"
+            width={800}
+            height={500}
             loading="eager"
-            decoding="async"
-            aria-hidden="true"
-            class="size-full object-cover aspect-square"
+            class="size-full object-cover aspect-square grayscale hover:grayscale-0 transition-all duration-500 ease-in-out"
           />
         </div>
       </div>
       <div>
-        <div>
-          <Text
-            tag="p"
-            variant="textXS"
-            class="text-base-600 uppercase font-medium"
-          >
-            About us</Text
-          >
-          <Text
-            tag="h2"
-            variant="displayMD"
-            class="text-base-900 tracking-tight text-balance mt-12 font-display"
-          >
-            Elevating homes through purpose, skill, and precision.
-          </Text>
-          <Text
-            tag="p"
-            variant="textBase"
-            class="leading-relaxed mt-4 text-balance text-base-600"
-          >
-            Rosewood turns renovation ideas into reality with intentional
-            design, seasoned craftsmanship, and meticulous care. Since 2008,
-            we’ve earned our place as more than a renovation company — we’re
-            partners in reshaping the way you live.
-          </Text>
-        </div>
+        <Text tag="p" variant="textXS" class="text-base-600 uppercase font-medium">
+          {locale === "zh" ? "关于沐然" : "About Arcadia"}
+        </Text>
+        <Text
+          tag="h2"
+          variant="displayMD"
+          class:list={[
+            "text-base-900 tracking-tight text-balance mt-12",
+            locale === "zh" ? "font-zh-display" : "font-display",
+          ]}
+        >
+          {
+            locale === "zh"
+              ? "在自然的怀抱中，修复土地，也修复行走其上的人。"
+              : "Restoring land — and the humans who walk on it."
+          }
+        </Text>
+        <Text tag="p" variant="textBase" class="leading-relaxed mt-4 text-balance text-base-600">
+          {
+            locale === "zh"
+              ? "沐然旅修将乡村土地转化为生物多样性的康养体验中心。通过森林浴、永续农业和正念修习，我们在马斯科卡的原始森林中，邀请您放慢脚步，重新与自然的疗愈节律连接。"
+              : "Arcadia transforms rural land into biodiverse wellness sanctuaries. Through forest bathing, permaculture, and mindful practice in Muskoka's ancient forests, we invite you to slow down and reconnect with nature's healing rhythms."
+          }
+        </Text>
         <div class="flex flex-col gap-8 mt-8">
           {
             stats.map((stat) => (
-              <div >
-                <Text
-                  tag="span"
-                  variant="displayMD"
-                  class="text-base-900  font-display italic"
-                >
+              <div>
+                <Text tag="span" variant="displayMD" class="text-base-900 font-display italic">
                   {stat.value}
                 </Text>
-                <Text
-                  tag="span"
-                  variant="textXS"
-                  class="text-base-600  font-medium mt-2"
-                >
+                <Text tag="span" variant="textXS" class="text-base-600 font-medium mt-2 block">
                   {stat.label}
                 </Text>
               </div>
